@@ -1,0 +1,5 @@
+packages:
+    ccb-hu-distro:
+        source: hansen-technologies/ccb-hu-nova-packages
+        version: latest
+        path: packages/ccb-hu-distro

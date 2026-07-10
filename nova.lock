@@ -1,0 +1,1321 @@
+locked_at: 2026-07-10T04:55:41.4984049Z
+packages:
+    brainstorming-skill:
+        version: 1.0.1
+        tag: brainstorming-skill@v1.0.1
+        commit_sha: 9100995aa68ca40e1bc39c087578c2a251610c10
+        source: hansen-technologies/ccb-hu-nova-packages
+        path: packages/brainstorming-skill
+        installed_files:
+            - .github/skills/brainstorming/SKILL.md
+        direct: false
+    ccb-hu-code-review-skill:
+        version: 1.0.1
+        tag: ccb-hu-code-review-skill@v1.0.1
+        commit_sha: 9100995aa68ca40e1bc39c087578c2a251610c10
+        source: hansen-technologies/ccb-hu-nova-packages
+        path: packages/ccb-hu-code-review-skill
+        installed_files:
+            - .github/skills/ccb-hu-code-review/SKILL.md
+            - .github/skills/ccb-hu-code-review/references/code-review-reception.md
+            - .github/skills/ccb-hu-code-review/references/file-review.md
+            - .github/skills/ccb-hu-code-review/references/plan-review.md
+            - .github/skills/ccb-hu-code-review/references/pr-review.md
+            - .github/skills/ccb-hu-code-review/references/requesting-code-review.md
+            - .github/skills/ccb-hu-code-review/references/verification-before-completion.md
+        direct: false
+    ccb-hu-code-reviewer-agent:
+        version: 1.0.2
+        tag: ccb-hu-code-reviewer-agent@v1.0.2
+        commit_sha: e568f14c5080df971fe8d0b76bd6907f68874040
+        source: hansen-technologies/ccb-hu-nova-packages
+        path: packages/ccb-hu-code-reviewer-agent
+        installed_files:
+            - .github/agents/ccb-hu-code-reviewer.agent.md
+        direct: false
+        dependencies:
+            hansen-technologies/ccb-hu-nova-packages/ccb-hu-code-review-skill: 1.0.1
+            hansen-technologies/ccb-hu-nova-packages/ccb-hu-failure-intelligence-skill: 1.0.1
+            hansen-technologies/ccb-hu-nova-packages/ccb-hu-jira-search-skill: 1.0.0
+            hansen-technologies/ccb-hu-nova-packages/ccb-hu-maven-build-skill: 1.0.1
+            hansen-technologies/ccb-hu-nova-packages/ccb-hu-method-selection-skill: 1.0.1
+            hansen-technologies/ccb-hu-nova-packages/ccb-hu-workflow-intelligence-skill: 1.0.1
+    ccb-hu-cr-reader-skill:
+        version: 1.0.1
+        tag: ccb-hu-cr-reader-skill@v1.0.1
+        commit_sha: 9100995aa68ca40e1bc39c087578c2a251610c10
+        source: hansen-technologies/ccb-hu-nova-packages
+        path: packages/ccb-hu-cr-reader-skill
+        installed_files:
+            - .github/skills/ccb-hu-cr-reader/SKILL.md
+        direct: false
+    ccb-hu-developer-agent:
+        version: 1.0.2
+        tag: ccb-hu-developer-agent@v1.0.2
+        commit_sha: e568f14c5080df971fe8d0b76bd6907f68874040
+        source: hansen-technologies/ccb-hu-nova-packages
+        path: packages/ccb-hu-developer-agent
+        installed_files:
+            - .github/agents/ccb-hu-developer.agent.md
+        direct: false
+        dependencies:
+            hansen-technologies/ccb-hu-nova-packages/ccb-hu-failure-intelligence-skill: 1.0.1
+            hansen-technologies/ccb-hu-nova-packages/ccb-hu-method-selection-skill: 1.0.1
+            hansen-technologies/ccb-hu-nova-packages/ccb-hu-nova-feature-management-skill: 1.0.1
+            hansen-technologies/ccb-hu-nova-packages/ccb-hu-workflow-intelligence-skill: 1.0.1
+    ccb-hu-distro:
+        version: 1.1.3
+        tag: ccb-hu-distro@v1.1.3
+        commit_sha: c82be9b652dbf7755c7b80d78bf3d8f48e70914d
+        source: hansen-technologies/ccb-hu-nova-packages
+        path: packages/ccb-hu-distro
+        installed_files: []
+        direct: true
+        dependencies:
+            hansen-technologies/ccb-hu-nova-packages/brainstorming-skill: 1.0.1
+            hansen-technologies/ccb-hu-nova-packages/ccb-hu-code-review-skill: 1.0.1
+            hansen-technologies/ccb-hu-nova-packages/ccb-hu-code-reviewer-agent: 1.0.2
+            hansen-technologies/ccb-hu-nova-packages/ccb-hu-cr-reader-skill: 1.0.1
+            hansen-technologies/ccb-hu-nova-packages/ccb-hu-developer-agent: 1.0.2
+            hansen-technologies/ccb-hu-nova-packages/ccb-hu-doc-extractor-skill: 1.0.1
+            hansen-technologies/ccb-hu-nova-packages/ccb-hu-doc-finaliser-skill: 1.0.1
+            hansen-technologies/ccb-hu-nova-packages/ccb-hu-doc-pipeline-scripts: 1.0.0
+            hansen-technologies/ccb-hu-nova-packages/ccb-hu-doc-verifier-skill: 1.0.1
+            hansen-technologies/ccb-hu-nova-packages/ccb-hu-doc-writer-skill: 1.0.1
+            hansen-technologies/ccb-hu-nova-packages/ccb-hu-dynatrace-agent: 1.0.2
+            hansen-technologies/ccb-hu-nova-packages/ccb-hu-dynatrace-skill: 1.0.1
+            hansen-technologies/ccb-hu-nova-packages/ccb-hu-estimation-agent: 1.1.2
+            hansen-technologies/ccb-hu-nova-packages/ccb-hu-estimation-skill: 1.1.0
+            hansen-technologies/ccb-hu-nova-packages/ccb-hu-failure-intelligence-skill: 1.0.1
+            hansen-technologies/ccb-hu-nova-packages/ccb-hu-functional-doc-agent: 1.0.2
+            hansen-technologies/ccb-hu-nova-packages/ccb-hu-git-manager-agent: 1.0.2
+            hansen-technologies/ccb-hu-nova-packages/ccb-hu-git-manager-skill: 1.0.1
+            hansen-technologies/ccb-hu-nova-packages/ccb-hu-hooks: 1.0.1
+            hansen-technologies/ccb-hu-nova-packages/ccb-hu-ia-analysis-skill: 1.0.1
+            hansen-technologies/ccb-hu-nova-packages/ccb-hu-ia-helper-agent: 1.0.2
+            hansen-technologies/ccb-hu-nova-packages/ccb-hu-ia-jira-skill: 1.0.1
+            hansen-technologies/ccb-hu-nova-packages/ccb-hu-implement-skill: 1.1.1
+            hansen-technologies/ccb-hu-nova-packages/ccb-hu-jira-search-skill: 1.0.0
+            hansen-technologies/ccb-hu-nova-packages/ccb-hu-matrix-auditor-skill: 1.0.1
+            hansen-technologies/ccb-hu-nova-packages/ccb-hu-maven-build-skill: 1.0.1
+            hansen-technologies/ccb-hu-nova-packages/ccb-hu-method-selection-skill: 1.0.1
+            hansen-technologies/ccb-hu-nova-packages/ccb-hu-nova-feature-management-skill: 1.0.1
+            hansen-technologies/ccb-hu-nova-packages/ccb-hu-planner-agent: 1.0.2
+            hansen-technologies/ccb-hu-nova-packages/ccb-hu-planning-skill: 1.0.1
+            hansen-technologies/ccb-hu-nova-packages/ccb-hu-plsql-skill: 1.0.0
+            hansen-technologies/ccb-hu-nova-packages/ccb-hu-prompts: 1.0.0
+            hansen-technologies/ccb-hu-nova-packages/ccb-hu-requirement-to-robotfw-skill: 1.0.1
+            hansen-technologies/ccb-hu-nova-packages/ccb-hu-researcher-agent: 1.0.1
+            hansen-technologies/ccb-hu-nova-packages/ccb-hu-rules: 1.0.0
+            hansen-technologies/ccb-hu-nova-packages/ccb-hu-seek-skill: 1.0.0
+            hansen-technologies/ccb-hu-nova-packages/ccb-hu-skill-finder-skill: 1.0.1
+            hansen-technologies/ccb-hu-nova-packages/ccb-hu-sow-analysis-skill: 1.0.1
+            hansen-technologies/ccb-hu-nova-packages/ccb-hu-sow-impact-mapping-skill: 1.0.1
+            hansen-technologies/ccb-hu-nova-packages/ccb-hu-sql-query-skill: 1.0.0
+            hansen-technologies/ccb-hu-nova-packages/ccb-hu-technical-doc-agent: 1.0.1
+            hansen-technologies/ccb-hu-nova-packages/ccb-hu-testcase-analysis-skill: 1.0.1
+            hansen-technologies/ccb-hu-nova-packages/ccb-hu-tester-agent: 1.0.2
+            hansen-technologies/ccb-hu-nova-packages/ccb-hu-uat-estimation-agent: 1.1.2
+            hansen-technologies/ccb-hu-nova-packages/ccb-hu-uat-estimation-skill: 1.0.0
+            hansen-technologies/ccb-hu-nova-packages/ccb-hu-ui-ux-agent: 1.0.2
+            hansen-technologies/ccb-hu-nova-packages/ccb-hu-use-case-schema-skill: 1.0.1
+            hansen-technologies/ccb-hu-nova-packages/ccb-hu-web-testing-skill: 1.0.1
+            hansen-technologies/ccb-hu-nova-packages/ccb-hu-workflow-intelligence-skill: 1.0.1
+            hansen-technologies/ccb-hu-nova-packages/code-analysis-skill: 1.0.0
+            hansen-technologies/ccb-hu-nova-packages/code-fix-skill: 1.0.1
+            hansen-technologies/ccb-hu-nova-packages/devops-skill: 1.0.1
+            hansen-technologies/ccb-hu-nova-packages/docs-seeker-skill: 1.0.0
+            hansen-technologies/ccb-hu-nova-packages/docx-to-markdown-skill: 1.0.1
+            hansen-technologies/ccb-hu-nova-packages/flow-chart-skill: 1.0.1
+            hansen-technologies/ccb-hu-nova-packages/frontend-design-skill: 1.0.1
+            hansen-technologies/ccb-hu-nova-packages/pdf-to-markdown-skill: 1.0.0
+            hansen-technologies/ccb-hu-nova-packages/pptx-skill: 1.0.1
+            hansen-technologies/ccb-hu-nova-packages/qa-analysis-skill: 1.0.1
+            hansen-technologies/ccb-hu-nova-packages/react-best-practices-skill: 1.0.1
+            hansen-technologies/ccb-hu-nova-packages/skill-creator-skill: 1.0.1
+            hansen-technologies/ccb-hu-nova-packages/ui-styling-skill: 1.0.1
+            hansen-technologies/ccb-hu-nova-packages/ui-ux-pro-max-skill: 1.0.1
+            hansen-technologies/ccb-hu-nova-packages/verify-requirements-skill: 1.0.1
+            hansen-technologies/ccb-hu-nova-packages/web-design-guidelines-skill: 1.0.1
+            hansen-technologies/ccb-hu-nova-packages/web-frameworks-skill: 1.0.1
+            hansen-technologies/ccb-hu-nova-packages/xlsx-skill: 1.0.0
+    ccb-hu-doc-extractor-skill:
+        version: 1.0.1
+        tag: ccb-hu-doc-extractor-skill@v1.0.1
+        commit_sha: 9100995aa68ca40e1bc39c087578c2a251610c10
+        source: hansen-technologies/ccb-hu-nova-packages
+        path: packages/ccb-hu-doc-extractor-skill
+        installed_files:
+            - .github/skills/ccb-hu-doc-extractor/SKILL.md
+        direct: false
+    ccb-hu-doc-finaliser-skill:
+        version: 1.0.1
+        tag: ccb-hu-doc-finaliser-skill@v1.0.1
+        commit_sha: 9100995aa68ca40e1bc39c087578c2a251610c10
+        source: hansen-technologies/ccb-hu-nova-packages
+        path: packages/ccb-hu-doc-finaliser-skill
+        installed_files:
+            - .github/skills/ccb-hu-doc-finaliser/SKILL.md
+        direct: false
+    ccb-hu-doc-pipeline-scripts:
+        version: 1.0.0
+        tag: ccb-hu-doc-pipeline-scripts@v1.0.0
+        commit_sha: 3ca2d39c61e89f19f69a2bbf286b939c604e2a0d
+        source: hansen-technologies/ccb-hu-nova-packages
+        path: packages/ccb-hu-doc-pipeline-scripts
+        installed_files:
+            - .github/scripts/apply_diff_to_docx.py
+            - .github/scripts/compute_markdown_diff.py
+            - .github/scripts/compute_placement.py
+            - .github/scripts/export_matrix.py
+            - .github/scripts/extract_docx.py
+            - .github/scripts/verify_output.py
+        direct: false
+    ccb-hu-doc-verifier-skill:
+        version: 1.0.1
+        tag: ccb-hu-doc-verifier-skill@v1.0.1
+        commit_sha: 9100995aa68ca40e1bc39c087578c2a251610c10
+        source: hansen-technologies/ccb-hu-nova-packages
+        path: packages/ccb-hu-doc-verifier-skill
+        installed_files:
+            - .github/skills/ccb-hu-doc-verifier/SKILL.md
+        direct: false
+    ccb-hu-doc-writer-skill:
+        version: 1.0.1
+        tag: ccb-hu-doc-writer-skill@v1.0.1
+        commit_sha: 9100995aa68ca40e1bc39c087578c2a251610c10
+        source: hansen-technologies/ccb-hu-nova-packages
+        path: packages/ccb-hu-doc-writer-skill
+        installed_files:
+            - .github/skills/ccb-hu-doc-writer/SKILL.md
+            - .github/skills/ccb-hu-doc-writer/hub-functional-overview-taxonomy.json
+        direct: false
+    ccb-hu-dynatrace-agent:
+        version: 1.0.2
+        tag: ccb-hu-dynatrace-agent@v1.0.2
+        commit_sha: e568f14c5080df971fe8d0b76bd6907f68874040
+        source: hansen-technologies/ccb-hu-nova-packages
+        path: packages/ccb-hu-dynatrace-agent
+        installed_files:
+            - .github/agents/ccb-hu-dynatrace.agent.md
+        direct: false
+        dependencies:
+            hansen-technologies/ccb-hu-nova-packages/ccb-hu-dynatrace-skill: 1.0.1
+    ccb-hu-dynatrace-skill:
+        version: 1.0.1
+        tag: ccb-hu-dynatrace-skill@v1.0.1
+        commit_sha: 9100995aa68ca40e1bc39c087578c2a251610c10
+        source: hansen-technologies/ccb-hu-nova-packages
+        path: packages/ccb-hu-dynatrace-skill
+        installed_files:
+            - .github/skills/ccb-hu-dynatrace/SKILL.md
+            - .github/skills/ccb-hu-dynatrace/references/dql.md
+            - .github/skills/ccb-hu-dynatrace/references/workflows-observability.md
+            - .github/skills/ccb-hu-dynatrace/references/workflows-security.md
+        direct: false
+    ccb-hu-estimation-agent:
+        version: 1.1.2
+        tag: ccb-hu-estimation-agent@v1.1.2
+        commit_sha: e568f14c5080df971fe8d0b76bd6907f68874040
+        source: hansen-technologies/ccb-hu-nova-packages
+        path: packages/ccb-hu-estimation-agent
+        installed_files:
+            - .github/agents/ccb-hu-estimation.agent.md
+        direct: false
+        dependencies:
+            hansen-technologies/ccb-hu-nova-packages/ccb-hu-estimation-skill: 1.1.0
+            hansen-technologies/ccb-hu-nova-packages/ccb-hu-jira-search-skill: 1.0.0
+            hansen-technologies/ccb-hu-nova-packages/ccb-hu-seek-skill: 1.0.0
+            hansen-technologies/ccb-hu-nova-packages/ccb-hu-sql-query-skill: 1.0.0
+            hansen-technologies/ccb-hu-nova-packages/code-analysis-skill: 1.0.0
+            hansen-technologies/ccb-hu-nova-packages/docs-seeker-skill: 1.0.0
+            hansen-technologies/ccb-hu-nova-packages/docx-to-markdown-skill: 1.0.1
+            hansen-technologies/ccb-hu-nova-packages/pdf-to-markdown-skill: 1.0.0
+            hansen-technologies/ccb-hu-nova-packages/xlsx-skill: 1.0.0
+    ccb-hu-estimation-skill:
+        version: 1.1.0
+        tag: ccb-hu-estimation-skill@v1.1.0
+        commit_sha: 3ca2d39c61e89f19f69a2bbf286b939c604e2a0d
+        source: hansen-technologies/ccb-hu-nova-packages
+        path: packages/ccb-hu-estimation-skill
+        installed_files:
+            - .github/skills/ccb-hu-estimation/SKILL.md
+            - .github/skills/ccb-hu-estimation/references/evidence-gathering.md
+            - .github/skills/ccb-hu-estimation/references/jira-fallback.md
+            - .github/skills/ccb-hu-estimation/references/output-format.md
+            - .github/skills/ccb-hu-estimation/references/process.md
+            - .github/skills/ccb-hu-estimation/references/sizing-philosophy.md
+        direct: false
+    ccb-hu-failure-intelligence-skill:
+        version: 1.0.1
+        tag: ccb-hu-failure-intelligence-skill@v1.0.1
+        commit_sha: 9100995aa68ca40e1bc39c087578c2a251610c10
+        source: hansen-technologies/ccb-hu-nova-packages
+        path: packages/ccb-hu-failure-intelligence-skill
+        installed_files:
+            - .github/skills/ccb-hu-failure-intelligence/SKILL.md
+        direct: false
+    ccb-hu-functional-doc-agent:
+        version: 1.0.2
+        tag: ccb-hu-functional-doc-agent@v1.0.2
+        commit_sha: e568f14c5080df971fe8d0b76bd6907f68874040
+        source: hansen-technologies/ccb-hu-nova-packages
+        path: packages/ccb-hu-functional-doc-agent
+        installed_files:
+            - .github/agents/ccb-hu-functional-doc.agent.md
+            - .github/docs/AGENT-USAGE-GUIDE.md
+            - .github/docs/DOCS-AGENT-INTEGRATION.md
+            - .github/docs/DOCS-AGENT-QUICK-START.md
+            - .github/docs/README.md
+            - .github/docs/interface-agreements/.template.md
+            - .github/docs/mappings/CLEANUP-REPORT.md
+            - .github/docs/mappings/sow-impact-map.md
+            - .github/docs/sows/.template.md
+            - .github/docs/use-cases/.template.md
+        direct: false
+        dependencies:
+            hansen-technologies/ccb-hu-nova-packages/ccb-hu-sow-analysis-skill: 1.0.1
+            hansen-technologies/ccb-hu-nova-packages/ccb-hu-sow-impact-mapping-skill: 1.0.1
+            hansen-technologies/ccb-hu-nova-packages/ccb-hu-use-case-schema-skill: 1.0.1
+    ccb-hu-git-manager-agent:
+        version: 1.0.2
+        tag: ccb-hu-git-manager-agent@v1.0.2
+        commit_sha: e568f14c5080df971fe8d0b76bd6907f68874040
+        source: hansen-technologies/ccb-hu-nova-packages
+        path: packages/ccb-hu-git-manager-agent
+        installed_files:
+            - .github/agents/ccb-hu-git-manager.agent.md
+        direct: false
+        dependencies:
+            hansen-technologies/ccb-hu-nova-packages/ccb-hu-git-manager-skill: 1.0.1
+    ccb-hu-git-manager-skill:
+        version: 1.0.1
+        tag: ccb-hu-git-manager-skill@v1.0.1
+        commit_sha: 9100995aa68ca40e1bc39c087578c2a251610c10
+        source: hansen-technologies/ccb-hu-nova-packages
+        path: packages/ccb-hu-git-manager-skill
+        installed_files:
+            - .github/skills/ccb-hu-git-manager/SKILL.md
+            - .github/skills/ccb-hu-git-manager/config.example.txt
+            - .github/skills/ccb-hu-git-manager/config.txt
+            - .github/skills/ccb-hu-git-manager/references/branch-workflows.md
+            - .github/skills/ccb-hu-git-manager/references/commit-standards.md
+            - .github/skills/ccb-hu-git-manager/references/commit-workflows.md
+            - .github/skills/ccb-hu-git-manager/references/pr-workflows.md
+        direct: false
+    ccb-hu-hooks:
+        version: 1.0.1
+        tag: ccb-hu-hooks@v1.0.1
+        commit_sha: 9100995aa68ca40e1bc39c087578c2a251610c10
+        source: hansen-technologies/ccb-hu-nova-packages
+        path: packages/ccb-hu-hooks
+        installed_files:
+            - .github/hooks/.nova-tm.json.example
+            - .github/hooks/dev-rules-reminder.cjs
+            - .github/hooks/settings.json
+        direct: false
+    ccb-hu-ia-analysis-skill:
+        version: 1.0.1
+        tag: ccb-hu-ia-analysis-skill@v1.0.1
+        commit_sha: 9100995aa68ca40e1bc39c087578c2a251610c10
+        source: hansen-technologies/ccb-hu-nova-packages
+        path: packages/ccb-hu-ia-analysis-skill
+        installed_files:
+            - .github/skills/ccb-hu-ia-analysis/SKILL.md
+            - .github/skills/ccb-hu-ia-analysis/references/overview-template.md
+            - .github/skills/ccb-hu-ia-analysis/references/spec-template.md
+        direct: false
+    ccb-hu-ia-helper-agent:
+        version: 1.0.2
+        tag: ccb-hu-ia-helper-agent@v1.0.2
+        commit_sha: e568f14c5080df971fe8d0b76bd6907f68874040
+        source: hansen-technologies/ccb-hu-nova-packages
+        path: packages/ccb-hu-ia-helper-agent
+        installed_files:
+            - .github/agents/ccb-hu-ia-helper.agent.md
+        direct: false
+        dependencies:
+            hansen-technologies/ccb-hu-nova-packages/ccb-hu-ia-analysis-skill: 1.0.1
+            hansen-technologies/ccb-hu-nova-packages/ccb-hu-ia-jira-skill: 1.0.1
+            hansen-technologies/ccb-hu-nova-packages/ccb-hu-jira-search-skill: 1.0.0
+            hansen-technologies/ccb-hu-nova-packages/ccb-hu-nova-feature-management-skill: 1.0.1
+            hansen-technologies/ccb-hu-nova-packages/ccb-hu-seek-skill: 1.0.0
+            hansen-technologies/ccb-hu-nova-packages/docx-to-markdown-skill: 1.0.1
+            hansen-technologies/ccb-hu-nova-packages/pdf-to-markdown-skill: 1.0.0
+            hansen-technologies/ccb-hu-nova-packages/verify-requirements-skill: 1.0.1
+            hansen-technologies/ccb-hu-nova-packages/xlsx-skill: 1.0.0
+    ccb-hu-ia-jira-skill:
+        version: 1.0.1
+        tag: ccb-hu-ia-jira-skill@v1.0.1
+        commit_sha: 9100995aa68ca40e1bc39c087578c2a251610c10
+        source: hansen-technologies/ccb-hu-nova-packages
+        path: packages/ccb-hu-ia-jira-skill
+        installed_files:
+            - .github/skills/ccb-hu-ia-jira/SKILL.md
+        direct: false
+    ccb-hu-implement-skill:
+        version: 1.1.1
+        tag: ccb-hu-implement-skill@v1.1.1
+        commit_sha: 9100995aa68ca40e1bc39c087578c2a251610c10
+        source: hansen-technologies/ccb-hu-nova-packages
+        path: packages/ccb-hu-implement-skill
+        installed_files:
+            - .github/skills/ccb-hu-implement/SKILL.md
+            - .github/skills/ccb-hu-implement/references/intent-detection.md
+            - .github/skills/ccb-hu-implement/references/review-cycle.md
+            - .github/skills/ccb-hu-implement/references/subagent-patterns.md
+            - .github/skills/ccb-hu-implement/references/workflow-steps.md
+        direct: false
+    ccb-hu-jira-search-skill:
+        version: 1.0.0
+        tag: ccb-hu-jira-search-skill@v1.0.0
+        commit_sha: a86608e328765043bdaa941f01e1931b7d28ba3a
+        source: hansen-technologies/ccb-hu-nova-packages
+        path: packages/ccb-hu-jira-search-skill
+        installed_files:
+            - .github/skills/ccb-hu-jira-search/SKILL.md
+            - .github/skills/ccb-hu-jira-search/references/jira-fallback.md
+        direct: false
+    ccb-hu-matrix-auditor-skill:
+        version: 1.0.1
+        tag: ccb-hu-matrix-auditor-skill@v1.0.1
+        commit_sha: 9100995aa68ca40e1bc39c087578c2a251610c10
+        source: hansen-technologies/ccb-hu-nova-packages
+        path: packages/ccb-hu-matrix-auditor-skill
+        installed_files:
+            - .github/skills/ccb-hu-matrix-auditor/SKILL.md
+        direct: false
+    ccb-hu-maven-build-skill:
+        version: 1.0.1
+        tag: ccb-hu-maven-build-skill@v1.0.1
+        commit_sha: 9100995aa68ca40e1bc39c087578c2a251610c10
+        source: hansen-technologies/ccb-hu-nova-packages
+        path: packages/ccb-hu-maven-build-skill
+        installed_files:
+            - .github/skills/ccb-hu-maven-build/SKILL.md
+            - .github/skills/ccb-hu-maven-build/references/module-dependencies.md
+        direct: false
+    ccb-hu-method-selection-skill:
+        version: 1.0.1
+        tag: ccb-hu-method-selection-skill@v1.0.1
+        commit_sha: 9100995aa68ca40e1bc39c087578c2a251610c10
+        source: hansen-technologies/ccb-hu-nova-packages
+        path: packages/ccb-hu-method-selection-skill
+        installed_files:
+            - .github/skills/ccb-hu-method-selection/SKILL.md
+        direct: false
+    ccb-hu-nova-feature-management-skill:
+        version: 1.0.1
+        tag: ccb-hu-nova-feature-management-skill@v1.0.1
+        commit_sha: 9100995aa68ca40e1bc39c087578c2a251610c10
+        source: hansen-technologies/ccb-hu-nova-packages
+        path: packages/ccb-hu-nova-feature-management-skill
+        installed_files:
+            - .github/skills/ccb-hu-nova-feature-management/SKILL.md
+            - .github/skills/ccb-hu-nova-feature-management/scripts/create.js
+            - .github/skills/ccb-hu-nova-feature-management/scripts/feature-cli.js
+            - .github/skills/ccb-hu-nova-feature-management/scripts/help.js
+            - .github/skills/ccb-hu-nova-feature-management/scripts/list.js
+            - .github/skills/ccb-hu-nova-feature-management/scripts/status.js
+            - .github/skills/ccb-hu-nova-feature-management/scripts/switch.js
+            - .github/skills/ccb-hu-nova-feature-management/scripts/utils/discovery.js
+            - .github/skills/ccb-hu-nova-feature-management/scripts/utils/paths.js
+            - .github/skills/ccb-hu-nova-feature-management/scripts/utils/state.js
+        direct: false
+    ccb-hu-planner-agent:
+        version: 1.0.2
+        tag: ccb-hu-planner-agent@v1.0.2
+        commit_sha: e568f14c5080df971fe8d0b76bd6907f68874040
+        source: hansen-technologies/ccb-hu-nova-packages
+        path: packages/ccb-hu-planner-agent
+        installed_files:
+            - .github/agents/ccb-hu-planner.agent.md
+        direct: false
+        dependencies:
+            hansen-technologies/ccb-hu-nova-packages/ccb-hu-method-selection-skill: 1.0.1
+            hansen-technologies/ccb-hu-nova-packages/ccb-hu-nova-feature-management-skill: 1.0.1
+            hansen-technologies/ccb-hu-nova-packages/ccb-hu-planning-skill: 1.0.1
+            hansen-technologies/ccb-hu-nova-packages/ccb-hu-workflow-intelligence-skill: 1.0.1
+    ccb-hu-planning-skill:
+        version: 1.0.1
+        tag: ccb-hu-planning-skill@v1.0.1
+        commit_sha: 9100995aa68ca40e1bc39c087578c2a251610c10
+        source: hansen-technologies/ccb-hu-nova-packages
+        path: packages/ccb-hu-planning-skill
+        installed_files:
+            - .github/skills/ccb-hu-planning/SKILL.md
+            - .github/skills/ccb-hu-planning/references/automation-planning.md
+            - .github/skills/ccb-hu-planning/references/codebase-understanding.md
+            - .github/skills/ccb-hu-planning/references/output-standards.md
+            - .github/skills/ccb-hu-planning/references/plan-organization.md
+            - .github/skills/ccb-hu-planning/references/red-team-personas.md
+            - .github/skills/ccb-hu-planning/references/red-team-workflow.md
+            - .github/skills/ccb-hu-planning/references/research-phase.md
+            - .github/skills/ccb-hu-planning/references/scope-challenge.md
+            - .github/skills/ccb-hu-planning/references/solution-design.md
+            - .github/skills/ccb-hu-planning/references/task-management.md
+            - .github/skills/ccb-hu-planning/references/validate-question-framework.md
+            - .github/skills/ccb-hu-planning/references/validate-workflow.md
+            - .github/skills/ccb-hu-planning/references/verification-roles.md
+            - .github/skills/ccb-hu-planning/references/workflow-modes.md
+        direct: false
+    ccb-hu-plsql-skill:
+        version: 1.0.0
+        tag: ccb-hu-plsql-skill@v1.0.0
+        commit_sha: a86608e328765043bdaa941f01e1931b7d28ba3a
+        source: hansen-technologies/ccb-hu-nova-packages
+        path: packages/ccb-hu-plsql-skill
+        installed_files:
+            - .github/skills/ccb-hu-plsql/SKILL.md
+            - .github/skills/ccb-hu-plsql/references/connection-setup.md
+            - .github/skills/ccb-hu-plsql/references/data-patches.md
+            - .github/skills/ccb-hu-plsql/references/error-handling.md
+            - .github/skills/ccb-hu-plsql/references/naming-conventions.md
+            - .github/skills/ccb-hu-plsql/references/package-patterns.md
+            - .github/skills/ccb-hu-plsql/references/query-examples.md
+            - .github/skills/ccb-hu-plsql/references/trigger-patterns.md
+            - .github/skills/ccb-hu-plsql/references/type-definitions.md
+        direct: false
+    ccb-hu-prompts:
+        version: 1.0.0
+        tag: ccb-hu-prompts@v1.0.0
+        commit_sha: 3ca2d39c61e89f19f69a2bbf286b939c604e2a0d
+        source: hansen-technologies/ccb-hu-nova-packages
+        path: packages/ccb-hu-prompts
+        installed_files:
+            - .github/prompts/plan-hard.prompt.md
+            - .github/prompts/plan-transformer.prompt.md
+        direct: false
+    ccb-hu-requirement-to-robotfw-skill:
+        version: 1.0.1
+        tag: ccb-hu-requirement-to-robotfw-skill@v1.0.1
+        commit_sha: 9100995aa68ca40e1bc39c087578c2a251610c10
+        source: hansen-technologies/ccb-hu-nova-packages
+        path: packages/ccb-hu-requirement-to-robotfw-skill
+        installed_files:
+            - .github/skills/ccb-hu-requirement-to-robotfw/SKILL.md
+            - .github/skills/ccb-hu-requirement-to-robotfw/references/bdd-to-gherkin.md
+            - .github/skills/ccb-hu-requirement-to-robotfw/references/module-mapping.md
+            - .github/skills/ccb-hu-requirement-to-robotfw/references/robotfw-patterns.md
+        direct: false
+    ccb-hu-researcher-agent:
+        version: 1.0.1
+        tag: ccb-hu-researcher-agent@v1.0.1
+        commit_sha: e568f14c5080df971fe8d0b76bd6907f68874040
+        source: hansen-technologies/ccb-hu-nova-packages
+        path: packages/ccb-hu-researcher-agent
+        installed_files:
+            - .github/agents/ccb-hu-researcher.agent.md
+        direct: false
+        dependencies:
+            hansen-technologies/ccb-hu-nova-packages/ccb-hu-failure-intelligence-skill: 1.0.1
+            hansen-technologies/ccb-hu-nova-packages/ccb-hu-jira-search-skill: 1.0.0
+            hansen-technologies/ccb-hu-nova-packages/ccb-hu-method-selection-skill: 1.0.1
+            hansen-technologies/ccb-hu-nova-packages/ccb-hu-workflow-intelligence-skill: 1.0.1
+            hansen-technologies/ccb-hu-nova-packages/docs-seeker-skill: 1.0.0
+            hansen-technologies/ccb-hu-nova-packages/docx-to-markdown-skill: 1.0.1
+            hansen-technologies/ccb-hu-nova-packages/pdf-to-markdown-skill: 1.0.0
+    ccb-hu-rules:
+        version: 1.0.0
+        tag: ccb-hu-rules@v1.0.0
+        commit_sha: 3ca2d39c61e89f19f69a2bbf286b939c604e2a0d
+        source: hansen-technologies/ccb-hu-nova-packages
+        path: packages/ccb-hu-rules
+        installed_files:
+            - .github/rules/development-rules.md
+            - .github/rules/documentation-management.md
+            - .github/rules/orchestration-protocol.md
+        direct: false
+    ccb-hu-seek-skill:
+        version: 1.0.0
+        tag: ccb-hu-seek-skill@v1.0.0
+        commit_sha: a86608e328765043bdaa941f01e1931b7d28ba3a
+        source: hansen-technologies/ccb-hu-nova-packages
+        path: packages/ccb-hu-seek-skill
+        installed_files:
+            - .github/skills/ccb-hu-seek/SKILL.md
+            - .github/skills/ccb-hu-seek/references/agent-seeking.md
+            - .github/skills/ccb-hu-seek/references/task-management-seeking.md
+        direct: false
+    ccb-hu-skill-finder-skill:
+        version: 1.0.1
+        tag: ccb-hu-skill-finder-skill@v1.0.1
+        commit_sha: 9100995aa68ca40e1bc39c087578c2a251610c10
+        source: hansen-technologies/ccb-hu-nova-packages
+        path: packages/ccb-hu-skill-finder-skill
+        installed_files:
+            - .github/skills/ccb-hu-skill-finder/SKILL.md
+        direct: false
+    ccb-hu-sow-analysis-skill:
+        version: 1.0.1
+        tag: ccb-hu-sow-analysis-skill@v1.0.1
+        commit_sha: 9100995aa68ca40e1bc39c087578c2a251610c10
+        source: hansen-technologies/ccb-hu-nova-packages
+        path: packages/ccb-hu-sow-analysis-skill
+        installed_files:
+            - .github/skills/ccb-hu-sow-analysis/SKILL.md
+        direct: false
+    ccb-hu-sow-impact-mapping-skill:
+        version: 1.0.1
+        tag: ccb-hu-sow-impact-mapping-skill@v1.0.1
+        commit_sha: 9100995aa68ca40e1bc39c087578c2a251610c10
+        source: hansen-technologies/ccb-hu-nova-packages
+        path: packages/ccb-hu-sow-impact-mapping-skill
+        installed_files:
+            - .github/skills/ccb-hu-sow-impact-mapping/SKILL.md
+        direct: false
+    ccb-hu-sql-query-skill:
+        version: 1.0.0
+        tag: ccb-hu-sql-query-skill@v1.0.0
+        commit_sha: a86608e328765043bdaa941f01e1931b7d28ba3a
+        source: hansen-technologies/ccb-hu-nova-packages
+        path: packages/ccb-hu-sql-query-skill
+        installed_files:
+            - .github/skills/ccb-hu-sql-query/SKILL.md
+            - .github/skills/ccb-hu-sql-query/cheatsheet/find-subscription-by-mpn.md
+            - .github/skills/ccb-hu-sql-query/cheatsheet/index.md
+            - .github/skills/ccb-hu-sql-query/cheatsheet/ocs-subscriptions-with-iccid.md
+            - .github/skills/ccb-hu-sql-query/cheatsheet/reds-gateway-status.md
+            - .github/skills/ccb-hu-sql-query/references/propertyset-framework.md
+            - .github/skills/ccb-hu-sql-query/references/table-mappings.md
+        direct: false
+    ccb-hu-technical-doc-agent:
+        version: 1.0.1
+        tag: ccb-hu-technical-doc-agent@v1.0.1
+        commit_sha: 9100995aa68ca40e1bc39c087578c2a251610c10
+        source: hansen-technologies/ccb-hu-nova-packages
+        path: packages/ccb-hu-technical-doc-agent
+        installed_files:
+            - .github/agents/ccb-hu-technical-doc.agent.md
+        direct: false
+    ccb-hu-testcase-analysis-skill:
+        version: 1.0.1
+        tag: ccb-hu-testcase-analysis-skill@v1.0.1
+        commit_sha: 9100995aa68ca40e1bc39c087578c2a251610c10
+        source: hansen-technologies/ccb-hu-nova-packages
+        path: packages/ccb-hu-testcase-analysis-skill
+        installed_files:
+            - .github/skills/ccb-hu-testcase-analysis/SKILL.md
+            - .github/skills/ccb-hu-testcase-analysis/assets/hansen_logo.png
+            - .github/skills/ccb-hu-testcase-analysis/references/CHANGELOG.md
+            - .github/skills/ccb-hu-testcase-analysis/references/README.md
+            - .github/skills/ccb-hu-testcase-analysis/references/artefact-taxonomy.md
+            - .github/skills/ccb-hu-testcase-analysis/references/domain-context/README.md
+            - .github/skills/ccb-hu-testcase-analysis/references/domain-context/blank-sim/README.md
+            - .github/skills/ccb-hu-testcase-analysis/references/domain-context/blank-sim/blank-sim-oakwood-file.md
+            - .github/skills/ccb-hu-testcase-analysis/references/domain-context/blank-sim/blank-sim-overview.md
+            - .github/skills/ccb-hu-testcase-analysis/references/domain-context/blank-sim/blank-sim-ows-ordering.md
+            - .github/skills/ccb-hu-testcase-analysis/references/domain-context/care-ivr-pci.md
+            - .github/skills/ccb-hu-testcase-analysis/references/domain-context/ccs-edr/README.md
+            - .github/skills/ccb-hu-testcase-analysis/references/domain-context/ccs-edr/ccs-edr-allocate-rate.md
+            - .github/skills/ccb-hu-testcase-analysis/references/domain-context/ccs-edr/ccs-edr-display.md
+            - .github/skills/ccb-hu-testcase-analysis/references/domain-context/ccs-edr/ccs-edr-file-loading.md
+            - .github/skills/ccb-hu-testcase-analysis/references/domain-context/ccs-edr/ccs-edr-object-edr-activation.md
+            - .github/skills/ccb-hu-testcase-analysis/references/domain-context/ccs-edr/ccs-edr-overview.md
+            - .github/skills/ccb-hu-testcase-analysis/references/domain-context/ccs-edr/ccs-edr-reconciliation.md
+            - .github/skills/ccb-hu-testcase-analysis/references/domain-context/ccs-edr/ccs-edr-reference-data.md
+            - .github/skills/ccb-hu-testcase-analysis/references/domain-context/ccs-edr/ccs-edr-reporting.md
+            - .github/skills/ccb-hu-testcase-analysis/references/domain-context/ccs-edr/ccs-edr-variable-calculation.md
+            - .github/skills/ccb-hu-testcase-analysis/references/domain-context/ccs-essentials/README.md
+            - .github/skills/ccb-hu-testcase-analysis/references/domain-context/ccs-essentials/ccs-essentials-barring.md
+            - .github/skills/ccb-hu-testcase-analysis/references/domain-context/ccs-essentials/ccs-essentials-change-mpn-port-in.md
+            - .github/skills/ccb-hu-testcase-analysis/references/domain-context/ccs-essentials/ccs-essentials-deactivation.md
+            - .github/skills/ccb-hu-testcase-analysis/references/domain-context/ccs-essentials/ccs-essentials-new-subscription.md
+            - .github/skills/ccb-hu-testcase-analysis/references/domain-context/ccs-essentials/ccs-essentials-overview.md
+            - .github/skills/ccb-hu-testcase-analysis/references/domain-context/ccs-essentials/ccs-essentials-sim-activation.md
+            - .github/skills/ccb-hu-testcase-analysis/references/domain-context/ccs-essentials/ccs-essentials-sim-deprovision.md
+            - .github/skills/ccb-hu-testcase-analysis/references/domain-context/ccs-essentials/ccs-essentials-sim-preprovisioning.md
+            - .github/skills/ccb-hu-testcase-analysis/references/domain-context/ccs-paym-migration/README.md
+            - .github/skills/ccb-hu-testcase-analysis/references/domain-context/ccs-paym-migration/ccs-paym-migration-coexistence.md
+            - .github/skills/ccb-hu-testcase-analysis/references/domain-context/ccs-paym-migration/ccs-paym-migration-cutover.md
+            - .github/skills/ccb-hu-testcase-analysis/references/domain-context/ccs-paym-migration/ccs-paym-migration-dual-provisioning.md
+            - .github/skills/ccb-hu-testcase-analysis/references/domain-context/ccs-paym-migration/ccs-paym-migration-identify-and-prepare.md
+            - .github/skills/ccb-hu-testcase-analysis/references/domain-context/ccs-paym-migration/ccs-paym-migration-overview.md
+            - .github/skills/ccb-hu-testcase-analysis/references/domain-context/ccs-paym-migration/ccs-paym-migration-post-cutover.md
+            - .github/skills/ccb-hu-testcase-analysis/references/domain-context/ccs-paym-migration/ccs-paym-migration-preload.md
+            - .github/skills/ccb-hu-testcase-analysis/references/domain-context/ccs-paym-migration/ccs-paym-migration-rollback.md
+            - .github/skills/ccb-hu-testcase-analysis/references/domain-context/ccs-paym/README.md
+            - .github/skills/ccb-hu-testcase-analysis/references/domain-context/ccs-paym/ccs-paym-balance-adjustment.md
+            - .github/skills/ccb-hu-testcase-analysis/references/domain-context/ccs-paym/ccs-paym-barring.md
+            - .github/skills/ccb-hu-testcase-analysis/references/domain-context/ccs-paym/ccs-paym-billing-cycle.md
+            - .github/skills/ccb-hu-testcase-analysis/references/domain-context/ccs-paym/ccs-paym-change-bundle.md
+            - .github/skills/ccb-hu-testcase-analysis/references/domain-context/ccs-paym/ccs-paym-change-mpn-port-in.md
+            - .github/skills/ccb-hu-testcase-analysis/references/domain-context/ccs-paym/ccs-paym-deactivation.md
+            - .github/skills/ccb-hu-testcase-analysis/references/domain-context/ccs-paym/ccs-paym-overview.md
+            - .github/skills/ccb-hu-testcase-analysis/references/domain-context/ccs-paym/ccs-paym-payment-plan.md
+            - .github/skills/ccb-hu-testcase-analysis/references/domain-context/ccs-paym/ccs-paym-port-out.md
+            - .github/skills/ccb-hu-testcase-analysis/references/domain-context/ccs-paym/ccs-paym-safety-buffer.md
+            - .github/skills/ccb-hu-testcase-analysis/references/domain-context/ccs-paym/ccs-paym-sim-swap.md
+            - .github/skills/ccb-hu-testcase-analysis/references/domain-context/ccs-paym/ccs-paym-subscription-activation.md
+            - .github/skills/ccb-hu-testcase-analysis/references/domain-context/ccs-paym/ccs-paym-tariff-change.md
+            - .github/skills/ccb-hu-testcase-analysis/references/domain-context/ccs-paym/ccs-paym-top-up.md
+            - .github/skills/ccb-hu-testcase-analysis/references/domain-context/ccs-paym/ccs-paym-usage-summary.md
+            - .github/skills/ccb-hu-testcase-analysis/references/domain-context/credit-check-transunion.md
+            - .github/skills/ccb-hu-testcase-analysis/references/domain-context/esim/README.md
+            - .github/skills/ccb-hu-testcase-analysis/references/domain-context/esim/esim-dispatch-apis.md
+            - .github/skills/ccb-hu-testcase-analysis/references/domain-context/esim/esim-notifications.md
+            - .github/skills/ccb-hu-testcase-analysis/references/domain-context/esim/esim-ordering.md
+            - .github/skills/ccb-hu-testcase-analysis/references/domain-context/esim/esim-overview.md
+            - .github/skills/ccb-hu-testcase-analysis/references/domain-context/esim/esim-service-orders.md
+            - .github/skills/ccb-hu-testcase-analysis/references/domain-context/hybrid/README.md
+            - .github/skills/ccb-hu-testcase-analysis/references/domain-context/hybrid/hybrid-billing.md
+            - .github/skills/ccb-hu-testcase-analysis/references/domain-context/hybrid/hybrid-overview.md
+            - .github/skills/ccb-hu-testcase-analysis/references/domain-context/hybrid/hybrid-service-orders.md
+            - .github/skills/ccb-hu-testcase-analysis/references/domain-context/hybrid/hybrid-subscription.md
+            - .github/skills/ccb-hu-testcase-analysis/references/domain-context/hybrid/hybrid-tariff-change.md
+            - .github/skills/ccb-hu-testcase-analysis/references/domain-context/ordering.md
+            - .github/skills/ccb-hu-testcase-analysis/references/domain-context/real-digital/README.md
+            - .github/skills/ccb-hu-testcase-analysis/references/domain-context/real-digital/real-digital-overview.md
+            - .github/skills/ccb-hu-testcase-analysis/references/domain-context/real-digital/real-digital-ows-ordering.md
+            - .github/skills/ccb-hu-testcase-analysis/references/domain-context/real-digital/real-digital-pre-provisioning.md
+            - .github/skills/ccb-hu-testcase-analysis/references/domain-context/real-digital/real-digital-sim-order-callback.md
+            - .github/skills/ccb-hu-testcase-analysis/references/guides/agent-response-modes.md
+            - .github/skills/ccb-hu-testcase-analysis/references/guides/domain-context-writing.md
+            - .github/skills/ccb-hu-testcase-analysis/references/guides/requirement-analysis-guide.md
+            - .github/skills/ccb-hu-testcase-analysis/references/guides/scenario-matrix-format-writing.md
+            - .github/skills/ccb-hu-testcase-analysis/references/guides/technical-artifacts-writing.md
+            - .github/skills/ccb-hu-testcase-analysis/references/guides/test-evidence-writing.md
+            - .github/skills/ccb-hu-testcase-analysis/references/guides/test-planning-guide.md
+            - .github/skills/ccb-hu-testcase-analysis/references/guides/test-step-library-review-checklist.md
+            - .github/skills/ccb-hu-testcase-analysis/references/guides/test-step-library-writing.md
+            - .github/skills/ccb-hu-testcase-analysis/references/guides/testcase-writing.md
+            - .github/skills/ccb-hu-testcase-analysis/references/technical-artifacts/README.md
+            - .github/skills/ccb-hu-testcase-analysis/references/technical-artifacts/api/ows/ows-createorder-request-sample-new-instore.xml
+            - .github/skills/ccb-hu-testcase-analysis/references/technical-artifacts/api/ows/ows-createorder-request-sample-new-telesales.xml
+            - .github/skills/ccb-hu-testcase-analysis/references/technical-artifacts/api/ows/ows-createorder-request-sample-upgrade-online.xml
+            - .github/skills/ccb-hu-testcase-analysis/references/technical-artifacts/api/ows/ows-createorder-request-schema.md
+            - .github/skills/ccb-hu-testcase-analysis/references/technical-artifacts/api/scws/scws-maintainbundle-request-schema.md
+            - .github/skills/ccb-hu-testcase-analysis/references/technical-artifacts/api/scws/scws-maintainbundle-request-skeleton-add-nbd.xml
+            - .github/skills/ccb-hu-testcase-analysis/references/technical-artifacts/api/scws/scws-maintainbundle-request-skeleton-add-temporary.xml
+            - .github/skills/ccb-hu-testcase-analysis/references/technical-artifacts/api/scws/scws-maintainbundle-request-skeleton-remove-add-immediate.xml
+            - .github/skills/ccb-hu-testcase-analysis/references/technical-artifacts/api/scws/scws-maintainbundle-request-skeleton-remove-add-nbd.xml
+            - .github/skills/ccb-hu-testcase-analysis/references/technical-artifacts/files/ccs-migration/ccs-migration-input-file-sample.psv
+            - .github/skills/ccb-hu-testcase-analysis/references/technical-artifacts/files/ccs-migration/ccs-migration-input-file-schema.md
+            - .github/skills/ccb-hu-testcase-analysis/references/technical-artifacts/files/ccs-migration/ccs-migration-input-file-skeleton.psv
+            - .github/skills/ccb-hu-testcase-analysis/references/templates/domain-context-template.md
+            - .github/skills/ccb-hu-testcase-analysis/references/test-step-libraries/blank-sim.md
+            - .github/skills/ccb-hu-testcase-analysis/references/test-step-libraries/ccs-change-bundle.md
+            - .github/skills/ccb-hu-testcase-analysis/references/test-step-libraries/ccs-migration.md
+            - .github/skills/ccb-hu-testcase-analysis/references/test-step-libraries/common.md
+            - .github/skills/ccb-hu-testcase-analysis/references/test-step-libraries/ows-ordering.md
+            - .github/skills/ccb-hu-testcase-analysis/references/test-step-libraries/price-rise.md
+            - .github/skills/ccb-hu-testcase-analysis/scripts/generate_scenario_matrix_excel.py
+            - .github/skills/ccb-hu-testcase-analysis/scripts/generate_scenario_matrix_md.py
+            - .github/skills/ccb-hu-testcase-analysis/templates/scenario-matrix-multi-story.template.json
+            - .github/skills/ccb-hu-testcase-analysis/templates/scenario-matrix-single-story.template.json
+        direct: false
+    ccb-hu-tester-agent:
+        version: 1.0.2
+        tag: ccb-hu-tester-agent@v1.0.2
+        commit_sha: e568f14c5080df971fe8d0b76bd6907f68874040
+        source: hansen-technologies/ccb-hu-nova-packages
+        path: packages/ccb-hu-tester-agent
+        installed_files:
+            - .github/agents/ccb-hu-tester.agent.md
+        direct: false
+        dependencies:
+            hansen-technologies/ccb-hu-nova-packages/ccb-hu-failure-intelligence-skill: 1.0.1
+            hansen-technologies/ccb-hu-nova-packages/ccb-hu-method-selection-skill: 1.0.1
+            hansen-technologies/ccb-hu-nova-packages/ccb-hu-requirement-to-robotfw-skill: 1.0.1
+            hansen-technologies/ccb-hu-nova-packages/ccb-hu-testcase-analysis-skill: 1.0.1
+            hansen-technologies/ccb-hu-nova-packages/ccb-hu-workflow-intelligence-skill: 1.0.1
+    ccb-hu-uat-estimation-agent:
+        version: 1.1.2
+        tag: ccb-hu-uat-estimation-agent@v1.1.2
+        commit_sha: e568f14c5080df971fe8d0b76bd6907f68874040
+        source: hansen-technologies/ccb-hu-nova-packages
+        path: packages/ccb-hu-uat-estimation-agent
+        installed_files:
+            - .github/agents/ccb-hu-uat-estimation.agent.md
+        direct: false
+        dependencies:
+            hansen-technologies/ccb-hu-nova-packages/ccb-hu-jira-search-skill: 1.0.0
+            hansen-technologies/ccb-hu-nova-packages/ccb-hu-seek-skill: 1.0.0
+            hansen-technologies/ccb-hu-nova-packages/ccb-hu-sql-query-skill: 1.0.0
+            hansen-technologies/ccb-hu-nova-packages/ccb-hu-uat-estimation-skill: 1.0.0
+            hansen-technologies/ccb-hu-nova-packages/code-analysis-skill: 1.0.0
+            hansen-technologies/ccb-hu-nova-packages/docs-seeker-skill: 1.0.0
+            hansen-technologies/ccb-hu-nova-packages/docx-to-markdown-skill: 1.0.1
+            hansen-technologies/ccb-hu-nova-packages/pdf-to-markdown-skill: 1.0.0
+            hansen-technologies/ccb-hu-nova-packages/xlsx-skill: 1.0.0
+    ccb-hu-uat-estimation-skill:
+        version: 1.0.0
+        tag: ccb-hu-uat-estimation-skill@v1.0.0
+        commit_sha: a86608e328765043bdaa941f01e1931b7d28ba3a
+        source: hansen-technologies/ccb-hu-nova-packages
+        path: packages/ccb-hu-uat-estimation-skill
+        installed_files:
+            - .github/skills/ccb-hu-uat-estimation/SKILL.md
+            - .github/skills/ccb-hu-uat-estimation/references/evidence-gathering.md
+            - .github/skills/ccb-hu-uat-estimation/references/output-format.md
+            - .github/skills/ccb-hu-uat-estimation/references/process.md
+            - .github/skills/ccb-hu-uat-estimation/references/sizing-philosophy.md
+        direct: false
+    ccb-hu-ui-ux-agent:
+        version: 1.0.2
+        tag: ccb-hu-ui-ux-agent@v1.0.2
+        commit_sha: e568f14c5080df971fe8d0b76bd6907f68874040
+        source: hansen-technologies/ccb-hu-nova-packages
+        path: packages/ccb-hu-ui-ux-agent
+        installed_files:
+            - .github/agents/ccb-hu-ui-ux.agent.md
+        direct: false
+        dependencies:
+            hansen-technologies/ccb-hu-nova-packages/frontend-design-skill: 1.0.1
+            hansen-technologies/ccb-hu-nova-packages/react-best-practices-skill: 1.0.1
+            hansen-technologies/ccb-hu-nova-packages/ui-styling-skill: 1.0.1
+            hansen-technologies/ccb-hu-nova-packages/ui-ux-pro-max-skill: 1.0.1
+            hansen-technologies/ccb-hu-nova-packages/web-design-guidelines-skill: 1.0.1
+            hansen-technologies/ccb-hu-nova-packages/web-frameworks-skill: 1.0.1
+    ccb-hu-use-case-schema-skill:
+        version: 1.0.1
+        tag: ccb-hu-use-case-schema-skill@v1.0.1
+        commit_sha: 9100995aa68ca40e1bc39c087578c2a251610c10
+        source: hansen-technologies/ccb-hu-nova-packages
+        path: packages/ccb-hu-use-case-schema-skill
+        installed_files:
+            - .github/skills/ccb-hu-use-case-schema/SKILL.md
+        direct: false
+    ccb-hu-web-testing-skill:
+        version: 1.0.1
+        tag: ccb-hu-web-testing-skill@v1.0.1
+        commit_sha: 9100995aa68ca40e1bc39c087578c2a251610c10
+        source: hansen-technologies/ccb-hu-nova-packages
+        path: packages/ccb-hu-web-testing-skill
+        installed_files:
+            - .github/skills/ccb-hu-web-testing/SKILL.md
+            - .github/skills/ccb-hu-web-testing/references/playwright-patterns.md
+        direct: false
+    ccb-hu-workflow-intelligence-skill:
+        version: 1.0.1
+        tag: ccb-hu-workflow-intelligence-skill@v1.0.1
+        commit_sha: 9100995aa68ca40e1bc39c087578c2a251610c10
+        source: hansen-technologies/ccb-hu-nova-packages
+        path: packages/ccb-hu-workflow-intelligence-skill
+        installed_files:
+            - .github/skills/ccb-hu-workflow-intelligence/SKILL.md
+        direct: false
+    code-analysis-skill:
+        version: 1.0.0
+        tag: code-analysis-skill@v1.0.0
+        commit_sha: a86608e328765043bdaa941f01e1931b7d28ba3a
+        source: hansen-technologies/ccb-hu-nova-packages
+        path: packages/code-analysis-skill
+        installed_files:
+            - .github/skills/code-analysis/SKILL.md
+        direct: false
+    code-fix-skill:
+        version: 1.0.1
+        tag: code-fix-skill@v1.0.1
+        commit_sha: 9100995aa68ca40e1bc39c087578c2a251610c10
+        source: hansen-technologies/ccb-hu-nova-packages
+        path: packages/code-fix-skill
+        installed_files:
+            - .github/skills/code-fix/SKILL.md
+            - .github/skills/code-fix/references/complexity-assessment.md
+            - .github/skills/code-fix/references/diagnosis-protocol.md
+            - .github/skills/code-fix/references/mode-selection.md
+            - .github/skills/code-fix/references/parallel-exploration.md
+            - .github/skills/code-fix/references/prevention-gate.md
+            - .github/skills/code-fix/references/review-cycle.md
+            - .github/skills/code-fix/references/skill-activation-matrix.md
+            - .github/skills/code-fix/references/task-orchestration.md
+            - .github/skills/code-fix/references/workflow-ci.md
+            - .github/skills/code-fix/references/workflow-deep.md
+            - .github/skills/code-fix/references/workflow-logs.md
+            - .github/skills/code-fix/references/workflow-quick.md
+            - .github/skills/code-fix/references/workflow-standard.md
+            - .github/skills/code-fix/references/workflow-test.md
+            - .github/skills/code-fix/references/workflow-types.md
+            - .github/skills/code-fix/references/workflow-ui.md
+        direct: false
+    devops-skill:
+        version: 1.0.1
+        tag: devops-skill@v1.0.1
+        commit_sha: 9100995aa68ca40e1bc39c087578c2a251610c10
+        source: hansen-technologies/ccb-hu-nova-packages
+        path: packages/devops-skill
+        installed_files:
+            - .github/skills/devops/.env.example
+            - .github/skills/devops/SKILL.md
+            - .github/skills/devops/references/aws-cli-platform.md
+            - .github/skills/devops/references/aws-dynamodb-sqs.md
+            - .github/skills/devops/references/aws-ecs-fargate.md
+            - .github/skills/devops/references/aws-iac-cicd.md
+            - .github/skills/devops/references/aws-lambda-advanced.md
+            - .github/skills/devops/references/aws-lambda-basics.md
+            - .github/skills/devops/references/aws-s3-storage.md
+            - .github/skills/devops/references/aws-security-monitoring.md
+            - .github/skills/devops/references/aws-services.md
+            - .github/skills/devops/references/docker-basics.md
+            - .github/skills/devops/references/docker-compose.md
+            - .github/skills/devops/references/kubernetes-basics.md
+            - .github/skills/devops/references/kubernetes-helm-advanced.md
+            - .github/skills/devops/references/kubernetes-helm.md
+            - .github/skills/devops/references/kubernetes-kubectl.md
+            - .github/skills/devops/references/kubernetes-security-advanced.md
+            - .github/skills/devops/references/kubernetes-security.md
+            - .github/skills/devops/references/kubernetes-troubleshooting-advanced.md
+            - .github/skills/devops/references/kubernetes-troubleshooting.md
+            - .github/skills/devops/references/kubernetes-workflows-advanced.md
+            - .github/skills/devops/references/kubernetes-workflows.md
+            - .github/skills/devops/scripts/aws_deploy.py
+            - .github/skills/devops/scripts/docker_optimize.py
+            - .github/skills/devops/scripts/requirements.txt
+            - .github/skills/devops/scripts/tests/requirements.txt
+            - .github/skills/devops/scripts/tests/test_aws_deploy.py
+            - .github/skills/devops/scripts/tests/test_docker_optimize.py
+        direct: false
+    docs-seeker-skill:
+        version: 1.0.0
+        tag: docs-seeker-skill@v1.0.0
+        commit_sha: a86608e328765043bdaa941f01e1931b7d28ba3a
+        source: hansen-technologies/ccb-hu-nova-packages
+        path: packages/docs-seeker-skill
+        installed_files:
+            - .github/skills/docs-seeker/.env.example
+            - .github/skills/docs-seeker/SKILL.md
+            - .github/skills/docs-seeker/package.json
+            - .github/skills/docs-seeker/references/advanced.md
+            - .github/skills/docs-seeker/references/context7-patterns.md
+            - .github/skills/docs-seeker/references/errors.md
+            - .github/skills/docs-seeker/scripts/analyze-llms-txt.js
+            - .github/skills/docs-seeker/scripts/detect-topic.js
+            - .github/skills/docs-seeker/scripts/fetch-docs.js
+            - .github/skills/docs-seeker/scripts/tests/run-tests.js
+            - .github/skills/docs-seeker/scripts/tests/test-analyze-llms.js
+            - .github/skills/docs-seeker/scripts/tests/test-detect-topic.js
+            - .github/skills/docs-seeker/scripts/tests/test-fetch-docs.js
+            - .github/skills/docs-seeker/scripts/utils/env-loader.js
+            - .github/skills/docs-seeker/workflows/library-search.md
+            - .github/skills/docs-seeker/workflows/repo-analysis.md
+            - .github/skills/docs-seeker/workflows/topic-search.md
+        direct: false
+    docx-to-markdown-skill:
+        version: 1.0.1
+        tag: docx-to-markdown-skill@v1.0.1
+        commit_sha: 9100995aa68ca40e1bc39c087578c2a251610c10
+        source: hansen-technologies/ccb-hu-nova-packages
+        path: packages/docx-to-markdown-skill
+        installed_files:
+            - .github/skills/docx-to-markdown/LICENSE
+            - .github/skills/docx-to-markdown/SKILL.md
+            - .github/skills/docx-to-markdown/references/docx-js-guide.md
+            - .github/skills/docx-to-markdown/references/ooxml-guide.md
+            - .github/skills/docx-to-markdown/references/setup.md
+            - .github/skills/docx-to-markdown/scripts/__init__.py
+            - .github/skills/docx-to-markdown/scripts/docx_editor.py
+            - .github/skills/docx-to-markdown/scripts/docx_to_md.py
+            - .github/skills/docx-to-markdown/scripts/md_to_docx.py
+            - .github/skills/docx-to-markdown/scripts/md_to_docx_tracked.py
+            - .github/skills/docx-to-markdown/scripts/pack.py
+            - .github/skills/docx-to-markdown/scripts/requirements.txt
+            - .github/skills/docx-to-markdown/scripts/test_docx.py
+            - .github/skills/docx-to-markdown/scripts/unpack.py
+        direct: false
+    flow-chart-skill:
+        version: 1.0.1
+        tag: flow-chart-skill@v1.0.1
+        commit_sha: 9100995aa68ca40e1bc39c087578c2a251610c10
+        source: hansen-technologies/ccb-hu-nova-packages
+        path: packages/flow-chart-skill
+        installed_files:
+            - .github/skills/flow-chart/SKILL.md
+        direct: false
+    frontend-design-skill:
+        version: 1.0.1
+        tag: frontend-design-skill@v1.0.1
+        commit_sha: 9100995aa68ca40e1bc39c087578c2a251610c10
+        source: hansen-technologies/ccb-hu-nova-packages
+        path: packages/frontend-design-skill
+        installed_files:
+            - .github/skills/frontend-design/SKILL.md
+            - .github/skills/frontend-design/references/ai-multimodal-overview.md
+            - .github/skills/frontend-design/references/analysis-best-practices.md
+            - .github/skills/frontend-design/references/analysis-prompts.md
+            - .github/skills/frontend-design/references/analysis-techniques.md
+            - .github/skills/frontend-design/references/animejs.md
+            - .github/skills/frontend-design/references/asset-generation.md
+            - .github/skills/frontend-design/references/design-extraction-overview.md
+            - .github/skills/frontend-design/references/extraction-best-practices.md
+            - .github/skills/frontend-design/references/extraction-output-templates.md
+            - .github/skills/frontend-design/references/extraction-prompts.md
+            - .github/skills/frontend-design/references/technical-accessibility.md
+            - .github/skills/frontend-design/references/technical-best-practices.md
+            - .github/skills/frontend-design/references/technical-optimization.md
+            - .github/skills/frontend-design/references/technical-overview.md
+            - .github/skills/frontend-design/references/technical-workflows.md
+            - .github/skills/frontend-design/references/visual-analysis-overview.md
+            - .github/skills/frontend-design/references/workflow-3d.md
+            - .github/skills/frontend-design/references/workflow-describe.md
+            - .github/skills/frontend-design/references/workflow-immersive.md
+            - .github/skills/frontend-design/references/workflow-quick.md
+            - .github/skills/frontend-design/references/workflow-screenshot.md
+            - .github/skills/frontend-design/references/workflow-video.md
+        direct: false
+    pdf-to-markdown-skill:
+        version: 1.0.0
+        tag: pdf-to-markdown-skill@v1.0.0
+        commit_sha: a86608e328765043bdaa941f01e1931b7d28ba3a
+        source: hansen-technologies/ccb-hu-nova-packages
+        path: packages/pdf-to-markdown-skill
+        installed_files:
+            - .github/skills/pdf-to-markdown/LICENSE
+            - .github/skills/pdf-to-markdown/SKILL.md
+            - .github/skills/pdf-to-markdown/references/advanced.md
+            - .github/skills/pdf-to-markdown/references/api_examples.md
+            - .github/skills/pdf-to-markdown/references/troubleshooting.md
+            - .github/skills/pdf-to-markdown/references/usage.md
+            - .github/skills/pdf-to-markdown/references/workflow.md
+            - .github/skills/pdf-to-markdown/requirements.txt
+            - .github/skills/pdf-to-markdown/scripts/convert_pdf_to_images.py
+            - .github/skills/pdf-to-markdown/scripts/extract_tables.py
+            - .github/skills/pdf-to-markdown/scripts/pdf_to_md.py
+            - .github/skills/pdf-to-markdown/scripts/utils.py
+            - .github/skills/pdf-to-markdown/tests/__init__.py
+            - .github/skills/pdf-to-markdown/tests/test_utils.py
+        direct: false
+    pptx-skill:
+        version: 1.0.1
+        tag: pptx-skill@v1.0.1
+        commit_sha: 9100995aa68ca40e1bc39c087578c2a251610c10
+        source: hansen-technologies/ccb-hu-nova-packages
+        path: packages/pptx-skill
+        installed_files:
+            - .github/skills/pptx/LICENSE.txt
+            - .github/skills/pptx/SKILL.md
+            - .github/skills/pptx/html2pptx.md
+            - .github/skills/pptx/ooxml.md
+            - .github/skills/pptx/ooxml/schemas/ISO-IEC29500-4_2016/dml-chart.xsd
+            - .github/skills/pptx/ooxml/schemas/ISO-IEC29500-4_2016/dml-chartDrawing.xsd
+            - .github/skills/pptx/ooxml/schemas/ISO-IEC29500-4_2016/dml-diagram.xsd
+            - .github/skills/pptx/ooxml/schemas/ISO-IEC29500-4_2016/dml-lockedCanvas.xsd
+            - .github/skills/pptx/ooxml/schemas/ISO-IEC29500-4_2016/dml-main.xsd
+            - .github/skills/pptx/ooxml/schemas/ISO-IEC29500-4_2016/dml-picture.xsd
+            - .github/skills/pptx/ooxml/schemas/ISO-IEC29500-4_2016/dml-spreadsheetDrawing.xsd
+            - .github/skills/pptx/ooxml/schemas/ISO-IEC29500-4_2016/dml-wordprocessingDrawing.xsd
+            - .github/skills/pptx/ooxml/schemas/ISO-IEC29500-4_2016/pml.xsd
+            - .github/skills/pptx/ooxml/schemas/ISO-IEC29500-4_2016/shared-additionalCharacteristics.xsd
+            - .github/skills/pptx/ooxml/schemas/ISO-IEC29500-4_2016/shared-bibliography.xsd
+            - .github/skills/pptx/ooxml/schemas/ISO-IEC29500-4_2016/shared-commonSimpleTypes.xsd
+            - .github/skills/pptx/ooxml/schemas/ISO-IEC29500-4_2016/shared-customXmlDataProperties.xsd
+            - .github/skills/pptx/ooxml/schemas/ISO-IEC29500-4_2016/shared-customXmlSchemaProperties.xsd
+            - .github/skills/pptx/ooxml/schemas/ISO-IEC29500-4_2016/shared-documentPropertiesCustom.xsd
+            - .github/skills/pptx/ooxml/schemas/ISO-IEC29500-4_2016/shared-documentPropertiesExtended.xsd
+            - .github/skills/pptx/ooxml/schemas/ISO-IEC29500-4_2016/shared-documentPropertiesVariantTypes.xsd
+            - .github/skills/pptx/ooxml/schemas/ISO-IEC29500-4_2016/shared-math.xsd
+            - .github/skills/pptx/ooxml/schemas/ISO-IEC29500-4_2016/shared-relationshipReference.xsd
+            - .github/skills/pptx/ooxml/schemas/ISO-IEC29500-4_2016/sml.xsd
+            - .github/skills/pptx/ooxml/schemas/ISO-IEC29500-4_2016/vml-main.xsd
+            - .github/skills/pptx/ooxml/schemas/ISO-IEC29500-4_2016/vml-officeDrawing.xsd
+            - .github/skills/pptx/ooxml/schemas/ISO-IEC29500-4_2016/vml-presentationDrawing.xsd
+            - .github/skills/pptx/ooxml/schemas/ISO-IEC29500-4_2016/vml-spreadsheetDrawing.xsd
+            - .github/skills/pptx/ooxml/schemas/ISO-IEC29500-4_2016/vml-wordprocessingDrawing.xsd
+            - .github/skills/pptx/ooxml/schemas/ISO-IEC29500-4_2016/wml.xsd
+            - .github/skills/pptx/ooxml/schemas/ISO-IEC29500-4_2016/xml.xsd
+            - .github/skills/pptx/ooxml/schemas/ecma/fouth-edition/opc-contentTypes.xsd
+            - .github/skills/pptx/ooxml/schemas/ecma/fouth-edition/opc-coreProperties.xsd
+            - .github/skills/pptx/ooxml/schemas/ecma/fouth-edition/opc-digSig.xsd
+            - .github/skills/pptx/ooxml/schemas/ecma/fouth-edition/opc-relationships.xsd
+            - .github/skills/pptx/ooxml/schemas/mce/mc.xsd
+            - .github/skills/pptx/ooxml/schemas/microsoft/wml-2010.xsd
+            - .github/skills/pptx/ooxml/schemas/microsoft/wml-2012.xsd
+            - .github/skills/pptx/ooxml/schemas/microsoft/wml-2018.xsd
+            - .github/skills/pptx/ooxml/schemas/microsoft/wml-cex-2018.xsd
+            - .github/skills/pptx/ooxml/schemas/microsoft/wml-cid-2016.xsd
+            - .github/skills/pptx/ooxml/schemas/microsoft/wml-sdtdatahash-2020.xsd
+            - .github/skills/pptx/ooxml/schemas/microsoft/wml-symex-2015.xsd
+            - .github/skills/pptx/ooxml/scripts/pack.py
+            - .github/skills/pptx/ooxml/scripts/unpack.py
+            - .github/skills/pptx/ooxml/scripts/validate.py
+            - .github/skills/pptx/ooxml/scripts/validation/__init__.py
+            - .github/skills/pptx/ooxml/scripts/validation/base.py
+            - .github/skills/pptx/ooxml/scripts/validation/docx.py
+            - .github/skills/pptx/ooxml/scripts/validation/pptx.py
+            - .github/skills/pptx/ooxml/scripts/validation/redlining.py
+            - .github/skills/pptx/scripts/html2pptx.js
+            - .github/skills/pptx/scripts/inventory.py
+            - .github/skills/pptx/scripts/rearrange.py
+            - .github/skills/pptx/scripts/replace.py
+            - .github/skills/pptx/scripts/thumbnail.py
+        direct: false
+    qa-analysis-skill:
+        version: 1.0.1
+        tag: qa-analysis-skill@v1.0.1
+        commit_sha: 9100995aa68ca40e1bc39c087578c2a251610c10
+        source: hansen-technologies/ccb-hu-nova-packages
+        path: packages/qa-analysis-skill
+        installed_files:
+            - .github/skills/qa-analysis/README.md
+            - .github/skills/qa-analysis/SKILL.md
+            - .github/skills/qa-analysis/references/qa-analysis-flow.md
+            - .github/skills/qa-analysis/references/qa-analysis-guide.md
+        direct: false
+    react-best-practices-skill:
+        version: 1.0.1
+        tag: react-best-practices-skill@v1.0.1
+        commit_sha: 9100995aa68ca40e1bc39c087578c2a251610c10
+        source: hansen-technologies/ccb-hu-nova-packages
+        path: packages/react-best-practices-skill
+        installed_files:
+            - .github/skills/react-best-practices/AGENTS.md
+            - .github/skills/react-best-practices/README.md
+            - .github/skills/react-best-practices/SKILL.md
+            - .github/skills/react-best-practices/metadata.json
+            - .github/skills/react-best-practices/rules/_sections.md
+            - .github/skills/react-best-practices/rules/_template.md
+            - .github/skills/react-best-practices/rules/advanced-event-handler-refs.md
+            - .github/skills/react-best-practices/rules/advanced-use-latest.md
+            - .github/skills/react-best-practices/rules/async-api-routes.md
+            - .github/skills/react-best-practices/rules/async-defer-await.md
+            - .github/skills/react-best-practices/rules/async-dependencies.md
+            - .github/skills/react-best-practices/rules/async-parallel.md
+            - .github/skills/react-best-practices/rules/async-suspense-boundaries.md
+            - .github/skills/react-best-practices/rules/bundle-barrel-imports.md
+            - .github/skills/react-best-practices/rules/bundle-conditional.md
+            - .github/skills/react-best-practices/rules/bundle-defer-third-party.md
+            - .github/skills/react-best-practices/rules/bundle-dynamic-imports.md
+            - .github/skills/react-best-practices/rules/bundle-preload.md
+            - .github/skills/react-best-practices/rules/client-event-listeners.md
+            - .github/skills/react-best-practices/rules/client-swr-dedup.md
+            - .github/skills/react-best-practices/rules/js-batch-dom-css.md
+            - .github/skills/react-best-practices/rules/js-cache-function-results.md
+            - .github/skills/react-best-practices/rules/js-cache-property-access.md
+            - .github/skills/react-best-practices/rules/js-cache-storage.md
+            - .github/skills/react-best-practices/rules/js-combine-iterations.md
+            - .github/skills/react-best-practices/rules/js-early-exit.md
+            - .github/skills/react-best-practices/rules/js-hoist-regexp.md
+            - .github/skills/react-best-practices/rules/js-index-maps.md
+            - .github/skills/react-best-practices/rules/js-length-check-first.md
+            - .github/skills/react-best-practices/rules/js-min-max-loop.md
+            - .github/skills/react-best-practices/rules/js-set-map-lookups.md
+            - .github/skills/react-best-practices/rules/js-tosorted-immutable.md
+            - .github/skills/react-best-practices/rules/rendering-activity.md
+            - .github/skills/react-best-practices/rules/rendering-animate-svg-wrapper.md
+            - .github/skills/react-best-practices/rules/rendering-conditional-render.md
+            - .github/skills/react-best-practices/rules/rendering-content-visibility.md
+            - .github/skills/react-best-practices/rules/rendering-hoist-jsx.md
+            - .github/skills/react-best-practices/rules/rendering-hydration-no-flicker.md
+            - .github/skills/react-best-practices/rules/rendering-svg-precision.md
+            - .github/skills/react-best-practices/rules/rerender-defer-reads.md
+            - .github/skills/react-best-practices/rules/rerender-dependencies.md
+            - .github/skills/react-best-practices/rules/rerender-derived-state.md
+            - .github/skills/react-best-practices/rules/rerender-functional-setstate.md
+            - .github/skills/react-best-practices/rules/rerender-lazy-state-init.md
+            - .github/skills/react-best-practices/rules/rerender-memo.md
+            - .github/skills/react-best-practices/rules/rerender-transitions.md
+            - .github/skills/react-best-practices/rules/server-after-nonblocking.md
+            - .github/skills/react-best-practices/rules/server-cache-lru.md
+            - .github/skills/react-best-practices/rules/server-cache-react.md
+            - .github/skills/react-best-practices/rules/server-parallel-fetching.md
+            - .github/skills/react-best-practices/rules/server-serialization.md
+        direct: false
+    skill-creator-skill:
+        version: 1.0.1
+        tag: skill-creator-skill@v1.0.1
+        commit_sha: 9100995aa68ca40e1bc39c087578c2a251610c10
+        source: hansen-technologies/ccb-hu-nova-packages
+        path: packages/skill-creator-skill
+        installed_files:
+            - .github/skills/skill-creator/LICENSE.txt
+            - .github/skills/skill-creator/SKILL.md
+            - .github/skills/skill-creator/scripts/encoding_utils.py
+            - .github/skills/skill-creator/scripts/init_skill.py
+            - .github/skills/skill-creator/scripts/package_skill.py
+            - .github/skills/skill-creator/scripts/quick_validate.py
+        direct: false
+    ui-styling-skill:
+        version: 1.0.1
+        tag: ui-styling-skill@v1.0.1
+        commit_sha: 9100995aa68ca40e1bc39c087578c2a251610c10
+        source: hansen-technologies/ccb-hu-nova-packages
+        path: packages/ui-styling-skill
+        installed_files:
+            - .github/skills/ui-styling/SKILL.md
+            - .github/skills/ui-styling/canvas-fonts/ArsenalSC-OFL.txt
+            - .github/skills/ui-styling/canvas-fonts/ArsenalSC-Regular.ttf
+            - .github/skills/ui-styling/canvas-fonts/BigShoulders-Bold.ttf
+            - .github/skills/ui-styling/canvas-fonts/BigShoulders-OFL.txt
+            - .github/skills/ui-styling/canvas-fonts/BigShoulders-Regular.ttf
+            - .github/skills/ui-styling/canvas-fonts/Boldonse-OFL.txt
+            - .github/skills/ui-styling/canvas-fonts/Boldonse-Regular.ttf
+            - .github/skills/ui-styling/canvas-fonts/BricolageGrotesque-Bold.ttf
+            - .github/skills/ui-styling/canvas-fonts/BricolageGrotesque-OFL.txt
+            - .github/skills/ui-styling/canvas-fonts/BricolageGrotesque-Regular.ttf
+            - .github/skills/ui-styling/canvas-fonts/CrimsonPro-Bold.ttf
+            - .github/skills/ui-styling/canvas-fonts/CrimsonPro-Italic.ttf
+            - .github/skills/ui-styling/canvas-fonts/CrimsonPro-OFL.txt
+            - .github/skills/ui-styling/canvas-fonts/CrimsonPro-Regular.ttf
+            - .github/skills/ui-styling/canvas-fonts/DMMono-OFL.txt
+            - .github/skills/ui-styling/canvas-fonts/DMMono-Regular.ttf
+            - .github/skills/ui-styling/canvas-fonts/EricaOne-OFL.txt
+            - .github/skills/ui-styling/canvas-fonts/EricaOne-Regular.ttf
+            - .github/skills/ui-styling/canvas-fonts/GeistMono-Bold.ttf
+            - .github/skills/ui-styling/canvas-fonts/GeistMono-OFL.txt
+            - .github/skills/ui-styling/canvas-fonts/GeistMono-Regular.ttf
+            - .github/skills/ui-styling/canvas-fonts/Gloock-OFL.txt
+            - .github/skills/ui-styling/canvas-fonts/Gloock-Regular.ttf
+            - .github/skills/ui-styling/canvas-fonts/IBMPlexMono-Bold.ttf
+            - .github/skills/ui-styling/canvas-fonts/IBMPlexMono-OFL.txt
+            - .github/skills/ui-styling/canvas-fonts/IBMPlexMono-Regular.ttf
+            - .github/skills/ui-styling/canvas-fonts/IBMPlexSerif-Bold.ttf
+            - .github/skills/ui-styling/canvas-fonts/IBMPlexSerif-BoldItalic.ttf
+            - .github/skills/ui-styling/canvas-fonts/IBMPlexSerif-Italic.ttf
+            - .github/skills/ui-styling/canvas-fonts/IBMPlexSerif-Regular.ttf
+            - .github/skills/ui-styling/canvas-fonts/InstrumentSans-Bold.ttf
+            - .github/skills/ui-styling/canvas-fonts/InstrumentSans-BoldItalic.ttf
+            - .github/skills/ui-styling/canvas-fonts/InstrumentSans-Italic.ttf
+            - .github/skills/ui-styling/canvas-fonts/InstrumentSans-OFL.txt
+            - .github/skills/ui-styling/canvas-fonts/InstrumentSans-Regular.ttf
+            - .github/skills/ui-styling/canvas-fonts/InstrumentSerif-Italic.ttf
+            - .github/skills/ui-styling/canvas-fonts/InstrumentSerif-Regular.ttf
+            - .github/skills/ui-styling/canvas-fonts/Italiana-OFL.txt
+            - .github/skills/ui-styling/canvas-fonts/Italiana-Regular.ttf
+            - .github/skills/ui-styling/canvas-fonts/JetBrainsMono-Bold.ttf
+            - .github/skills/ui-styling/canvas-fonts/JetBrainsMono-OFL.txt
+            - .github/skills/ui-styling/canvas-fonts/JetBrainsMono-Regular.ttf
+            - .github/skills/ui-styling/canvas-fonts/Jura-Light.ttf
+            - .github/skills/ui-styling/canvas-fonts/Jura-Medium.ttf
+            - .github/skills/ui-styling/canvas-fonts/Jura-OFL.txt
+            - .github/skills/ui-styling/canvas-fonts/LibreBaskerville-OFL.txt
+            - .github/skills/ui-styling/canvas-fonts/LibreBaskerville-Regular.ttf
+            - .github/skills/ui-styling/canvas-fonts/Lora-Bold.ttf
+            - .github/skills/ui-styling/canvas-fonts/Lora-BoldItalic.ttf
+            - .github/skills/ui-styling/canvas-fonts/Lora-Italic.ttf
+            - .github/skills/ui-styling/canvas-fonts/Lora-OFL.txt
+            - .github/skills/ui-styling/canvas-fonts/Lora-Regular.ttf
+            - .github/skills/ui-styling/canvas-fonts/NationalPark-Bold.ttf
+            - .github/skills/ui-styling/canvas-fonts/NationalPark-OFL.txt
+            - .github/skills/ui-styling/canvas-fonts/NationalPark-Regular.ttf
+            - .github/skills/ui-styling/canvas-fonts/NothingYouCouldDo-OFL.txt
+            - .github/skills/ui-styling/canvas-fonts/NothingYouCouldDo-Regular.ttf
+            - .github/skills/ui-styling/canvas-fonts/Outfit-Bold.ttf
+            - .github/skills/ui-styling/canvas-fonts/Outfit-OFL.txt
+            - .github/skills/ui-styling/canvas-fonts/Outfit-Regular.ttf
+            - .github/skills/ui-styling/canvas-fonts/PixelifySans-Medium.ttf
+            - .github/skills/ui-styling/canvas-fonts/PixelifySans-OFL.txt
+            - .github/skills/ui-styling/canvas-fonts/PoiretOne-OFL.txt
+            - .github/skills/ui-styling/canvas-fonts/PoiretOne-Regular.ttf
+            - .github/skills/ui-styling/canvas-fonts/RedHatMono-Bold.ttf
+            - .github/skills/ui-styling/canvas-fonts/RedHatMono-OFL.txt
+            - .github/skills/ui-styling/canvas-fonts/RedHatMono-Regular.ttf
+            - .github/skills/ui-styling/canvas-fonts/Silkscreen-OFL.txt
+            - .github/skills/ui-styling/canvas-fonts/Silkscreen-Regular.ttf
+            - .github/skills/ui-styling/canvas-fonts/SmoochSans-Medium.ttf
+            - .github/skills/ui-styling/canvas-fonts/SmoochSans-OFL.txt
+            - .github/skills/ui-styling/canvas-fonts/Tektur-Medium.ttf
+            - .github/skills/ui-styling/canvas-fonts/Tektur-OFL.txt
+            - .github/skills/ui-styling/canvas-fonts/Tektur-Regular.ttf
+            - .github/skills/ui-styling/canvas-fonts/WorkSans-Bold.ttf
+            - .github/skills/ui-styling/canvas-fonts/WorkSans-BoldItalic.ttf
+            - .github/skills/ui-styling/canvas-fonts/WorkSans-Italic.ttf
+            - .github/skills/ui-styling/canvas-fonts/WorkSans-OFL.txt
+            - .github/skills/ui-styling/canvas-fonts/WorkSans-Regular.ttf
+            - .github/skills/ui-styling/canvas-fonts/YoungSerif-OFL.txt
+            - .github/skills/ui-styling/canvas-fonts/YoungSerif-Regular.ttf
+            - .github/skills/ui-styling/references/canvas-design-system.md
+            - .github/skills/ui-styling/references/shadcn-accessibility.md
+            - .github/skills/ui-styling/references/shadcn-components.md
+            - .github/skills/ui-styling/references/shadcn-theming.md
+            - .github/skills/ui-styling/references/tailwind-customization.md
+            - .github/skills/ui-styling/references/tailwind-responsive.md
+            - .github/skills/ui-styling/references/tailwind-utilities.md
+            - .github/skills/ui-styling/scripts/.coverage
+            - .github/skills/ui-styling/scripts/requirements.txt
+            - .github/skills/ui-styling/scripts/shadcn_add.py
+            - .github/skills/ui-styling/scripts/tailwind_config_gen.py
+            - .github/skills/ui-styling/scripts/tests/coverage-ui.json
+            - .github/skills/ui-styling/scripts/tests/requirements.txt
+            - .github/skills/ui-styling/scripts/tests/test_shadcn_add.py
+            - .github/skills/ui-styling/scripts/tests/test_tailwind_config_gen.py
+        direct: false
+    ui-ux-pro-max-skill:
+        version: 1.0.1
+        tag: ui-ux-pro-max-skill@v1.0.1
+        commit_sha: 9100995aa68ca40e1bc39c087578c2a251610c10
+        source: hansen-technologies/ccb-hu-nova-packages
+        path: packages/ui-ux-pro-max-skill
+        installed_files:
+            - .github/skills/ui-ux-pro-max/SKILL.md
+            - .github/skills/ui-ux-pro-max/data/charts.csv
+            - .github/skills/ui-ux-pro-max/data/colors.csv
+            - .github/skills/ui-ux-pro-max/data/icons.csv
+            - .github/skills/ui-ux-pro-max/data/landing.csv
+            - .github/skills/ui-ux-pro-max/data/products.csv
+            - .github/skills/ui-ux-pro-max/data/prompts.csv
+            - .github/skills/ui-ux-pro-max/data/react-performance.csv
+            - .github/skills/ui-ux-pro-max/data/stacks/flutter.csv
+            - .github/skills/ui-ux-pro-max/data/stacks/html-tailwind.csv
+            - .github/skills/ui-ux-pro-max/data/stacks/nextjs.csv
+            - .github/skills/ui-ux-pro-max/data/stacks/nuxt-ui.csv
+            - .github/skills/ui-ux-pro-max/data/stacks/nuxtjs.csv
+            - .github/skills/ui-ux-pro-max/data/stacks/react-native.csv
+            - .github/skills/ui-ux-pro-max/data/stacks/react.csv
+            - .github/skills/ui-ux-pro-max/data/stacks/shadcn.csv
+            - .github/skills/ui-ux-pro-max/data/stacks/svelte.csv
+            - .github/skills/ui-ux-pro-max/data/stacks/swiftui.csv
+            - .github/skills/ui-ux-pro-max/data/stacks/vue.csv
+            - .github/skills/ui-ux-pro-max/data/styles.csv
+            - .github/skills/ui-ux-pro-max/data/typography.csv
+            - .github/skills/ui-ux-pro-max/data/ui-reasoning.csv
+            - .github/skills/ui-ux-pro-max/data/ux-guidelines.csv
+            - .github/skills/ui-ux-pro-max/data/web-interface.csv
+            - .github/skills/ui-ux-pro-max/scripts/core.py
+            - .github/skills/ui-ux-pro-max/scripts/design_system.py
+            - .github/skills/ui-ux-pro-max/scripts/search.py
+        direct: false
+    verify-requirements-skill:
+        version: 1.0.1
+        tag: verify-requirements-skill@v1.0.1
+        commit_sha: 9100995aa68ca40e1bc39c087578c2a251610c10
+        source: hansen-technologies/ccb-hu-nova-packages
+        path: packages/verify-requirements-skill
+        installed_files:
+            - .github/skills/verify-requirements/SKILL.md
+        direct: false
+    web-design-guidelines-skill:
+        version: 1.0.1
+        tag: web-design-guidelines-skill@v1.0.1
+        commit_sha: 9100995aa68ca40e1bc39c087578c2a251610c10
+        source: hansen-technologies/ccb-hu-nova-packages
+        path: packages/web-design-guidelines-skill
+        installed_files:
+            - .github/skills/web-design-guidelines/SKILL.md
+        direct: false
+    web-frameworks-skill:
+        version: 1.0.1
+        tag: web-frameworks-skill@v1.0.1
+        commit_sha: 9100995aa68ca40e1bc39c087578c2a251610c10
+        source: hansen-technologies/ccb-hu-nova-packages
+        path: packages/web-frameworks-skill
+        installed_files:
+            - .github/skills/web-frameworks/SKILL.md
+            - .github/skills/web-frameworks/references/nextjs-app-router.md
+            - .github/skills/web-frameworks/references/nextjs-data-fetching.md
+            - .github/skills/web-frameworks/references/nextjs-optimization.md
+            - .github/skills/web-frameworks/references/nextjs-server-components.md
+            - .github/skills/web-frameworks/references/remix-icon-integration.md
+            - .github/skills/web-frameworks/references/turborepo-caching.md
+            - .github/skills/web-frameworks/references/turborepo-pipelines.md
+            - .github/skills/web-frameworks/references/turborepo-setup.md
+            - .github/skills/web-frameworks/scripts/.coverage
+            - .github/skills/web-frameworks/scripts/__init__.py
+            - .github/skills/web-frameworks/scripts/nextjs_init.py
+            - .github/skills/web-frameworks/scripts/requirements.txt
+            - .github/skills/web-frameworks/scripts/tests/coverage-web.json
+            - .github/skills/web-frameworks/scripts/tests/requirements.txt
+            - .github/skills/web-frameworks/scripts/tests/test_nextjs_init.py
+            - .github/skills/web-frameworks/scripts/tests/test_turborepo_migrate.py
+            - .github/skills/web-frameworks/scripts/turborepo_migrate.py
+        direct: false
+    xlsx-skill:
+        version: 1.0.0
+        tag: xlsx-skill@v1.0.0
+        commit_sha: a86608e328765043bdaa941f01e1931b7d28ba3a
+        source: hansen-technologies/ccb-hu-nova-packages
+        path: packages/xlsx-skill
+        installed_files:
+            - .github/skills/xlsx/LICENSE.txt
+            - .github/skills/xlsx/SKILL.md
+            - .github/skills/xlsx/recalc.py
+        direct: false

@@ -1,0 +1,4 @@
+streamlit>=1.35.0
+yt-dlp>=2024.0.0
+spotdl>=4.2.0
+scdl>=3.0.0
