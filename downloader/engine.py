@@ -23,7 +23,13 @@ def detect_source(url: str) -> str:
     return "unknown"
 
 
-def download(url: str, output_dir: str, progress_callback=None) -> dict:
+def download(
+    url: str,
+    output_dir: str,
+    progress_callback=None,
+    yt_cookies_browser: str | None = None,
+    yt_cookies_file: str | None = None,
+) -> dict:
     """Dispatch to the correct downloader.
 
     Returns:
@@ -45,7 +51,11 @@ def download(url: str, output_dir: str, progress_callback=None) -> dict:
 
     if source == "youtube":
         from downloader.youtube import download_youtube
-        result = download_youtube(url, output_dir, progress_callback)
+        result = download_youtube(
+            url, output_dir, progress_callback,
+            cookies_from_browser=yt_cookies_browser,
+            cookies_file=yt_cookies_file,
+        )
     elif source == "spotify":
         from downloader.spotify import download_spotify
         result = download_spotify(url, output_dir, progress_callback)

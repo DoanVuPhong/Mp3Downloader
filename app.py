@@ -87,7 +87,7 @@ def _badge(source: str) -> str:
 # ---------------------------------------------------------------------------
 # Background download thread
 # ---------------------------------------------------------------------------
-def _run_download(url: str, output_dir: str, state: dict) -> None:
+def _run_download(url: str, output_dir: str, state: dict, yt_cookies_browser: str | None = None, yt_cookies_file: str | None = None) -> None:
     """Run in a background thread; updates the shared state dict throughout."""
 
     def _progress(percent, filename_or_msg):
@@ -97,7 +97,11 @@ def _run_download(url: str, output_dir: str, state: dict) -> None:
             state["log"] = str(filename_or_msg)
 
     try:
-        result = download(url, output_dir, progress_callback=_progress)
+        result = download(
+            url, output_dir, progress_callback=_progress,
+            yt_cookies_browser=yt_cookies_browser,
+            yt_cookies_file=yt_cookies_file,
+        )
 
         state["status"] = result.get("status", "error")
         state["filename"] = result.get("filename")
@@ -138,6 +142,35 @@ with st.sidebar:
     )
     if ffmpeg_path.strip() and os.path.isdir(ffmpeg_path.strip()):
         os.environ["PATH"] = ffmpeg_path.strip() + os.pathsep + os.environ.get("PATH", "")
+    st.divider()
+    st.subheader("YouTube")
+    yt_auth_method = st.radio(
+        "Bot-check bypass",
+        options=["None", "Browser cookies", "Cookies file"],
+        horizontal=True,
+        help="Required when YouTube shows 'Sign in to confirm you're not a bot'.",
+    )
+    yt_cookies_browser: str | None = None
+    yt_cookies_file: str | None = None
+    if yt_auth_method == "Browser cookies":
+        yt_cookies_browser = st.selectbox(
+            "Browser",
+            options=["chrome", "firefox", "edge", "safari", "brave", "opera"],
+            index=0,
+            help="yt-dlp will read the browser's YouTube cookies automatically.",
+        )
+    elif yt_auth_method == "Cookies file":
+        yt_cookies_file = st.text_input(
+            "cookies.txt path",
+            placeholder=r"C:\Users\you\cookies.txt",
+            help=(
+                "Export a Netscape-format cookies.txt from your browser using an extension "
+                "such as 'Get cookies.txt LOCALLY', then paste the path here."
+            ),
+        ).strip() or None
+        if yt_cookies_file and not os.path.isfile(yt_cookies_file):
+            st.warning("File not found — check the path.")
+            yt_cookies_file = None
     st.divider()
     st.subheader("SoundCloud")
     sc_client_id = st.text_input(
@@ -212,6 +245,7 @@ if download_btn:
         thread = threading.Thread(
             target=_run_download,
             args=(url_input.strip(), resolved_dir, dl),
+            kwargs={"yt_cookies_browser": yt_cookies_browser, "yt_cookies_file": yt_cookies_file},
             daemon=True,
         )
         thread.start()
@@ -251,6 +285,15 @@ elif dl["status"] == "error":
         st.error(f"🔧 {msg}")
     elif "unsupported url" in msg.lower():
         st.warning(f"⚠️ {msg}")
+    elif "sign in" in msg.lower() or "not a bot" in msg.lower() or "cookies" in msg.lower():
+        _app_dir_hint = os.path.dirname(os.path.abspath(__file__))
+        st.error(
+            "🤖 YouTube requires authentication.\n\n"
+            "**Fix:** Export `cookies.txt` from Chrome using the "
+            "*Get cookies.txt LOCALLY* extension, then place it at:\n\n"
+            f"`{os.path.join(_app_dir_hint, 'cookies.txt')}`\n\n"
+            "Or use the sidebar → YouTube → Auto/cookies.txt section for instructions."
+        )
     else:
         st.error(f"❌ Download failed: {msg}")
 
