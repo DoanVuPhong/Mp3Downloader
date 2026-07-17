@@ -258,13 +258,19 @@ if dl["running"]:
         progress_value = dl["progress"]
         log_line = dl["log"]
 
-        if source_running == "youtube":
+        if source_running in ("youtube", "soundcloud"):
+            # Both use yt-dlp and report real percentage (0–100)
             pct = min(max(float(progress_value), 0.0), 100.0) / 100.0
             st.progress(pct, text=f"{int(pct * 100)}%")
-        else:
-            st.spinner("Downloading…")
             if log_line:
                 st.caption(log_line[-120:])
+        else:
+            # Spotify (indeterminate — spotdl doesn't report %)
+            st.progress(0.0, text="Processing…")
+            if log_line:
+                st.caption(log_line[-120:])
+            else:
+                st.caption("Waiting for spotdl…")
 
     # Poll: wait briefly then rerun to pick up worker thread updates
     time.sleep(1)

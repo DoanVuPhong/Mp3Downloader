@@ -6,6 +6,7 @@ import os
 import re
 import shutil
 import subprocess
+from urllib.parse import urlparse
 
 # Ensure child processes inherit SSL cert config
 _ca_bundle = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "cacert_combined.pem")
@@ -15,12 +16,23 @@ if os.path.isfile(_ca_bundle):
     os.environ["SSL_CERT_FILE"] = _ca_bundle
 
 
+def _is_single_track(url: str) -> bool:
+    """Return True only if *url* is a Spotify single-track URL."""
+    try:
+        path = urlparse(url.strip()).path or ""
+    except Exception:
+        return False
+    # Valid: /track/abc123 or /intl-xx/track/abc123
+    parts = [p for p in path.split("/") if p]
+    return "track" in parts
+
+
 def download_spotify(url: str, output_dir: str, progress_callback=None) -> dict:
     """Download audio from a Spotify URL using spotdl.
 
     Args:
-        url: Spotify track/album/playlist URL.
-        output_dir: Directory to save the MP3 file(s).
+        url: Spotify single track URL only.
+        output_dir: Directory to save the MP3 file.
         progress_callback: Optional callable(percent: float, message: str).
             spotdl doesn't expose reliable percentage — this emits indeterminate
             status messages (percent=None) as lines are parsed.
@@ -28,6 +40,19 @@ def download_spotify(url: str, output_dir: str, progress_callback=None) -> dict:
     Returns:
         dict with keys: filename (str|None), status ('ok'|'error'), error (str|None).
     """
+    # ── Single-track safeguard ───────────────────────────────────────────────
+    # Only allow single track URLs — reject albums/playlists to stay consistent
+    # with YouTube/SoundCloud (max 1 song per download action).
+    if not _is_single_track(url):
+        return {
+            "filename": None,
+            "status": "error",
+            "error": (
+                "Only single track URLs are supported. "
+                "Please paste a Spotify track URL (e.g. open.spotify.com/track/...)."
+            ),
+        }
+
     spotdl_bin = shutil.which("spotdl")
     if spotdl_bin is None:
         return {
@@ -50,6 +75,7 @@ def download_spotify(url: str, output_dir: str, progress_callback=None) -> dict:
         "mp3",
         "--bitrate",
         "auto",
+        "--headless",
     ]
 
     downloaded_name: list[str] = []
@@ -63,6 +89,7 @@ def download_spotify(url: str, output_dir: str, progress_callback=None) -> dict:
             text=True,
             encoding="utf-8",
             errors="replace",
+            bufsize=1,  # line-buffered — reduces UI stalling
         )
 
         for line in proc.stdout:  # type: ignore[union-attr]
@@ -79,7 +106,14 @@ def download_spotify(url: str, output_dir: str, progress_callback=None) -> dict:
             if any(kw in line.lower() for kw in ("error", "no results", "failed", "exception")):
                 error_lines.append(line)
 
-        proc.wait()
+        proc.wait(timeout=300)  # 5-minute timeout for a single track
+    except subprocess.TimeoutExpired:
+        proc.kill()
+        return {
+            "filename": None,
+            "status": "error",
+            "error": "Download timed out (exceeded 5 minutes). Please try again.",
+        }
     except FileNotFoundError:
         return {
             "filename": None,
