@@ -1,19 +1,12 @@
-"""Spotify downloader using the spotdl subprocess."""
+"""Spotify downloader — fetches track metadata then downloads audio via yt-dlp."""
 
 from __future__ import annotations
 
 import os
 import re
-import shutil
-import subprocess
 from urllib.parse import urlparse
 
-# Ensure child processes inherit SSL cert config
-_ca_bundle = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "cacert_combined.pem")
-if os.path.isfile(_ca_bundle):
-    os.environ["CURL_CA_BUNDLE"] = _ca_bundle
-    os.environ["REQUESTS_CA_BUNDLE"] = _ca_bundle
-    os.environ["SSL_CERT_FILE"] = _ca_bundle
+import requests
 
 
 def _is_single_track(url: str) -> bool:
@@ -27,22 +20,65 @@ def _is_single_track(url: str) -> bool:
     return "track" in parts
 
 
+def _extract_track_meta(url: str) -> dict | None:
+    """Scrape Spotify's embed/oEmbed endpoint for track title and artist.
+
+    Returns dict with 'title' and 'artist', or None on failure.
+    """
+    # Spotify oEmbed is a public, stable API — no auth required.
+    oembed_url = f"https://open.spotify.com/oembed?url={url}"
+    try:
+        resp = requests.get(oembed_url, timeout=15, headers={
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"
+        })
+        resp.raise_for_status()
+        data = resp.json()
+        # oEmbed returns title like "Song Name - Artist Name" or just the title
+        raw_title = data.get("title", "")
+        # Try to split "Title - Artist" pattern (Spotify convention)
+        # But the embed title format can vary; we'll use the full string as search query
+        return {"query": raw_title, "title": raw_title}
+    except Exception:
+        pass
+
+    # Fallback: scrape og:title from the page
+    try:
+        resp = requests.get(url, timeout=15, headers={
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"
+        })
+        resp.raise_for_status()
+        # Extract <title> or og:title
+        match = re.search(
+            r'<meta\s+(?:property|name)=["\']og:title["\']\s+content=["\'](.+?)["\']',
+            resp.text,
+            re.IGNORECASE,
+        )
+        if match:
+            return {"query": match.group(1), "title": match.group(1)}
+        match = re.search(r"<title>(.+?)</title>", resp.text, re.IGNORECASE)
+        if match:
+            title = match.group(1).replace(" | Spotify", "").strip()
+            return {"query": title, "title": title}
+    except Exception:
+        pass
+
+    return None
+
+
 def download_spotify(url: str, output_dir: str, progress_callback=None) -> dict:
-    """Download audio from a Spotify URL using spotdl.
+    """Download audio from a Spotify track URL.
+
+    Extracts track metadata via Spotify's oEmbed API, then searches and
+    downloads the matching audio from YouTube Music using yt-dlp.
 
     Args:
         url: Spotify single track URL only.
         output_dir: Directory to save the MP3 file.
         progress_callback: Optional callable(percent: float, message: str).
-            spotdl doesn't expose reliable percentage — this emits indeterminate
-            status messages (percent=None) as lines are parsed.
 
     Returns:
         dict with keys: filename (str|None), status ('ok'|'error'), error (str|None).
     """
-    # ── Single-track safeguard ───────────────────────────────────────────────
-    # Only allow single track URLs — reject albums/playlists to stay consistent
-    # with YouTube/SoundCloud (max 1 song per download action).
     if not _is_single_track(url):
         return {
             "filename": None,
@@ -53,96 +89,107 @@ def download_spotify(url: str, output_dir: str, progress_callback=None) -> dict:
             ),
         }
 
-    spotdl_bin = shutil.which("spotdl")
-    if spotdl_bin is None:
+    try:
+        import yt_dlp
+    except ImportError:
         return {
             "filename": None,
             "status": "error",
-            "error": "spotdl not found. Run: pip install spotdl",
+            "error": "yt-dlp is not installed. Run: pip install yt-dlp",
         }
 
-    # Snapshot existing files before download so we can detect new ones
-    before = _list_mp3s(output_dir)
+    # Step 1: Get track metadata from Spotify
+    if progress_callback:
+        progress_callback(None, "Fetching track info from Spotify...")
 
-    output_template = os.path.join(output_dir, "{artists} - {title}.{output-ext}")
-    cmd = [
-        spotdl_bin,
-        "download",
-        url,
-        "--output",
-        output_template,
-        "--format",
-        "mp3",
-        "--bitrate",
-        "auto",
-        "--headless",
-    ]
+    meta = _extract_track_meta(url)
+    if not meta or not meta.get("query"):
+        return {
+            "filename": None,
+            "status": "error",
+            "error": "Could not retrieve track info from Spotify. Check the URL.",
+        }
 
-    downloaded_name: list[str] = []
-    error_lines: list[str] = []
+    search_query = meta["query"]
+    if progress_callback:
+        progress_callback(None, f"Searching YouTube Music for: {search_query}")
+
+    # Step 2: Download from YouTube Music via yt-dlp search
+    finished_filename: list[str] = []
+
+    def _progress_hook(d: dict) -> None:
+        status = d.get("status")
+        filename = d.get("filename", "")
+        if status == "downloading":
+            downloaded = d.get("downloaded_bytes") or 0
+            total = d.get("total_bytes") or d.get("total_bytes_estimate") or 0
+            percent = (downloaded / total * 100.0) if total > 0 else 0.0
+            if progress_callback is not None:
+                progress_callback(percent, f"Downloading: {os.path.basename(filename)}")
+        elif status == "finished":
+            finished_filename.append(filename)
+            if progress_callback is not None:
+                progress_callback(100.0, "Converting to MP3...")
+
+    # Use ytmusic search for better music matching
+    ydl_opts = {
+        "format": (
+            "bestaudio[ext=webm]/bestaudio[ext=m4a]/"
+            "bestaudio/best[acodec!=none]/best"
+        ),
+        "outtmpl": os.path.join(output_dir, "%(title)s.%(ext)s"),
+        "postprocessors": [
+            {
+                "key": "FFmpegExtractAudio",
+                "preferredcodec": "mp3",
+                "preferredquality": "0",
+            }
+        ],
+        "progress_hooks": [_progress_hook],
+        "noplaylist": True,
+        "max_downloads": 1,
+        "quiet": True,
+        "no_warnings": True,
+        "default_search": "ytsearch",
+        # JS runtime for YouTube signature decryption
+        "js_runtimes": {"node": {}},
+    }
+
+    # Use cookies.txt if available (same as YouTube downloader)
+    _app_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    cookies_file = os.path.join(_app_dir, "cookies.txt")
+    if os.path.isfile(cookies_file):
+        ydl_opts["cookiefile"] = cookies_file
 
     try:
-        proc = subprocess.Popen(
-            cmd,
-            stdout=subprocess.PIPE,
-            stderr=subprocess.STDOUT,
-            text=True,
-            encoding="utf-8",
-            errors="replace",
-            bufsize=1,  # line-buffered — reduces UI stalling
-        )
+        # Search YouTube Music with the track query
+        search_url = f"ytsearch1:{search_query}"
+        with yt_dlp.YoutubeDL(ydl_opts) as ydl:
+            info = ydl.extract_info(search_url, download=True)
 
-        for line in proc.stdout:  # type: ignore[union-attr]
-            line = line.rstrip()
-            if progress_callback is not None:
-                progress_callback(None, line)
+        if finished_filename:
+            base, _ = os.path.splitext(finished_filename[0])
+            final_filename = base + ".mp3"
+        else:
+            title = "unknown"
+            if info:
+                # info might be a search result wrapper
+                entries = info.get("entries")
+                if entries:
+                    title = entries[0].get("title", "unknown")
+                else:
+                    title = info.get("title", "unknown")
+            safe_title = yt_dlp.utils.sanitize_filename(title)
+            final_filename = os.path.join(output_dir, f"{safe_title}.mp3")
 
-            # spotdl prints: Downloaded "Song Name"
-            match = re.search(r'Downloaded\s+"(.+?)"', line, re.IGNORECASE)
-            if match:
-                downloaded_name.append(match.group(1))
+        return {"filename": final_filename, "status": "ok", "error": None}
 
-            # Collect error indicators
-            if any(kw in line.lower() for kw in ("error", "no results", "failed", "exception")):
-                error_lines.append(line)
+    except yt_dlp.utils.MaxDownloadsReached:
+        if finished_filename:
+            base, _ = os.path.splitext(finished_filename[0])
+            final_filename = base + ".mp3"
+            return {"filename": final_filename, "status": "ok", "error": None}
+        return {"filename": None, "status": "error", "error": "Download did not complete."}
 
-        proc.wait(timeout=300)  # 5-minute timeout for a single track
-    except subprocess.TimeoutExpired:
-        proc.kill()
-        return {
-            "filename": None,
-            "status": "error",
-            "error": "Download timed out (exceeded 5 minutes). Please try again.",
-        }
-    except FileNotFoundError:
-        return {
-            "filename": None,
-            "status": "error",
-            "error": "spotdl executable not found. Run: pip install spotdl",
-        }
     except Exception as exc:
         return {"filename": None, "status": "error", "error": str(exc)}
-
-    if proc.returncode != 0:
-        error_msg = "; ".join(error_lines) if error_lines else f"spotdl exited with code {proc.returncode}"
-        return {"filename": None, "status": "error", "error": error_msg}
-
-    # Determine filename from new files in output_dir
-    after = _list_mp3s(output_dir)
-    new_files = [f for f in after if f not in before]
-    filename = new_files[0] if new_files else (
-        os.path.join(output_dir, f"{downloaded_name[0]}.mp3") if downloaded_name else None
-    )
-
-    return {"filename": filename, "status": "ok", "error": None}
-
-
-def _list_mp3s(directory: str) -> set[str]:
-    """Return absolute paths of all MP3 files in *directory* (non-recursive)."""
-    if not os.path.isdir(directory):
-        return set()
-    return {
-        os.path.join(directory, f)
-        for f in os.listdir(directory)
-        if f.lower().endswith(".mp3")
-    }

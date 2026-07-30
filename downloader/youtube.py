@@ -91,6 +91,8 @@ def download_youtube(
         # Suppress console output — errors are captured via exception
         "quiet": True,
         "no_warnings": True,
+        # ── JS runtime for YouTube signature decryption ───────────────────────
+        "js_runtimes": {"node": {}},
     }
 
     # ── Authentication (bypass bot-detection) ────────────────────────────────
