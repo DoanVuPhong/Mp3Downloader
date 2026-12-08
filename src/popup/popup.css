@@ -1,0 +1,283 @@
+/* popup.css */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --accent: #1a73e8;
+  --accent-hover: #1558b0;
+  --accent-light: #e8f0fe;
+  --danger: #d93025;
+  --danger-light: #fce8e6;
+  --text: #202124;
+  --text-muted: #5f6368;
+  --border: #dadce0;
+  --bg: #ffffff;
+  --bg-card: #f8f9fa;
+  --radius: 8px;
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.12);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --accent: #8ab4f8;
+    --accent-hover: #aecbfa;
+    --accent-light: #1e2a3a;
+    --danger: #f28b82;
+    --danger-light: #3c1a18;
+    --text: #e8eaed;
+    --text-muted: #9aa0a6;
+    --border: #3c4043;
+    --bg: #202124;
+    --bg-card: #292a2d;
+  }
+}
+
+html {
+  min-width: 360px;
+  max-width: 400px;
+}
+
+body {
+  width: 380px;
+  font-family:
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    sans-serif;
+  font-size: 13px;
+  color: var(--text);
+  background: var(--bg);
+  line-height: 1.5;
+}
+
+/* ── Header ── */
+.header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 16px 10px;
+  border-bottom: 1px solid var(--border);
+}
+.header-icon {
+  font-size: 18px;
+}
+.header-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+/* ── Sections ── */
+.section {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border);
+}
+.section:last-of-type {
+  border-bottom: none;
+}
+.section-title {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+}
+.hidden {
+  display: none !important;
+}
+
+/* ── Current PDF card ── */
+.current-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.current-info {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 0;
+}
+.filename {
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+  flex: 1;
+}
+.page-badge {
+  font-size: 12px;
+  color: var(--text-muted);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.page-input-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.page-label {
+  font-size: 12px;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+.page-input {
+  width: 64px;
+  padding: 3px 6px;
+  font-size: 13px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--bg);
+  color: var(--text);
+  text-align: center;
+}
+.page-input:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+/* ── Buttons ── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  font-size: 12px;
+  font-weight: 500;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  padding: 6px 12px;
+  transition:
+    background 0.15s,
+    color 0.15s;
+}
+.btn-toggle {
+  width: 100%;
+  background: var(--accent-light);
+  color: var(--accent);
+  border: 1px solid var(--accent);
+}
+.btn-toggle:hover {
+  background: var(--accent);
+  color: #fff;
+}
+.btn-toggle.bookmarked {
+  background: var(--accent);
+  color: #fff;
+}
+.btn-toggle.bookmarked:hover {
+  background: var(--accent-hover);
+}
+
+.btn-clear {
+  background: transparent;
+  color: var(--danger);
+  border: 1px solid var(--danger);
+  font-size: 12px;
+}
+.btn-clear:hover {
+  background: var(--danger-light);
+}
+
+/* ── Bookmark list ── */
+.bookmark-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  max-height: 220px;
+  overflow-y: auto;
+}
+.bookmark-list::-webkit-scrollbar {
+  width: 4px;
+}
+.bookmark-list::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 4px;
+}
+
+.bookmark-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 8px;
+  border-radius: 6px;
+  transition: background 0.1s;
+}
+.bookmark-item:hover {
+  background: var(--bg-card);
+}
+
+.bookmark-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+.bookmark-info .filename {
+  font-weight: 500;
+  font-size: 12px;
+}
+.bookmark-info .meta {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.bookmark-actions {
+  display: flex;
+  gap: 2px;
+  flex-shrink: 0;
+}
+.btn-icon {
+  width: 26px;
+  height: 26px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 14px;
+  color: var(--text-muted);
+  transition:
+    background 0.1s,
+    color 0.1s;
+}
+.btn-icon:hover {
+  background: var(--accent-light);
+  color: var(--accent);
+}
+.btn-icon.btn-delete:hover {
+  background: var(--danger-light);
+  color: var(--danger);
+}
+
+/* ── Footer ── */
+.footer {
+  display: flex;
+  justify-content: flex-end;
+  padding: 10px 16px;
+  border-top: 1px solid var(--border);
+}
+
+/* ── Empty / hint ── */
+.empty-hint {
+  font-size: 12px;
+  color: var(--text-muted);
+  text-align: center;
+  padding: 8px 0;
+}

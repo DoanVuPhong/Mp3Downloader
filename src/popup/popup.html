@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PDF Bookmark</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header class="header">
+      <span class="header-icon">📖</span>
+      <h1 class="header-title">PDF Bookmark</h1>
+    </header>
+
+    <!-- Current PDF section — shown when active tab is a PDF -->
+    <section id="current-pdf" class="section hidden">
+      <h2 class="section-title">Current PDF</h2>
+      <div class="current-card">
+        <div class="current-info">
+          <span id="current-filename" class="filename"></span>
+        </div>
+        <div class="page-input-row">
+          <label for="page-input" class="page-label">Current page:</label>
+          <input
+            id="page-input"
+            type="number"
+            min="1"
+            value="1"
+            class="page-input"
+            aria-label="Current page number"
+          />
+        </div>
+        <button id="toggle-bookmark-btn" class="btn btn-toggle">
+          ☆ Bookmark this PDF
+        </button>
+      </div>
+    </section>
+
+    <!-- Shown when active tab is not a PDF -->
+    <section id="no-pdf" class="section hidden">
+      <p class="empty-hint">Open a PDF file to start tracking.</p>
+    </section>
+
+    <!-- Saved PDFs list -->
+    <section id="history" class="section">
+      <h2 class="section-title">Saved PDFs</h2>
+      <div id="bookmark-list" class="bookmark-list"></div>
+      <p id="empty-state" class="empty-hint hidden">No PDFs bookmarked yet.</p>
+    </section>
+
+    <footer class="footer">
+      <button id="clear-all-btn" class="btn btn-clear">🗑 Clear All</button>
+    </footer>
+
+    <script src="../utils/storage.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>
